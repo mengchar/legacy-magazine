@@ -1,0 +1,4 @@
+# Netlify and Cloudflare Pages both read this file.
+# Instant redirect from the root to the default language (the generated
+# /index.html is a slower meta-refresh fallback for other hosts).
+/  /en/  302

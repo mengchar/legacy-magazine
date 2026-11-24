@@ -1,0 +1,119 @@
+---
+import '../styles/global.css';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { locales } from '../i18n/locales.mjs';
+import { getLocale, htmlLang, t, type Lang } from '../i18n/ui';
+
+export interface Alternate {
+  lang: Lang;
+  href: string;
+}
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /**
+   * The same page in other languages. Drives the language switcher and the
+   * hreflang tags search engines use. Languages without a version link to
+   * that language's home page.
+   */
+  alternates?: Alternate[];
+}
+
+const { lang, title, description, alternates = [] } = Astro.props;
+const locale = getLocale(lang);
+const siteName = t(lang, 'site.name');
+const pageTitle = title ? `${title} · ${siteName}` : `${siteName}: ${t(lang, 'site.tagline')}`;
+const base = Astro.site ?? Astro.url;
+const links = locales.map((l) => ({
+  lang: l.code,
+  label: l.label,
+  href: alternates.find((a) => a.lang === l.code)?.href ?? `/${l.code}/`,
+  hasVersion: l.code === lang || alternates.some((a) => a.lang === l.code),
+}));
+---
+
+<!doctype html>
+<html lang={locale.htmlLang} dir={locale.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, base)} />
+    {
+      links
+        .filter((l) => l.hasVersion)
+        .map((l) => <link rel="alternate" hreflang={htmlLang(l.lang)} href={new URL(l.lang === lang ? Astro.url.pathname : l.href, base)} />)
+    }
+  </head>
+  <body>
+    <a class="skip visually-hidden" href="#main">{t(lang, 'nav.skip')}</a>
+    <header class="masthead wrap">
+      <a class="logo" href={`/${lang}/`}>{siteName}</a>
+      <p class="tagline meta">{t(lang, 'site.tagline')}</p>
+      <LanguageSwitcher current={lang} links={links} label={t(lang, 'nav.language')} />
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="footer wrap meta">
+      <p>© {new Date().getFullYear()} {siteName}. {t(lang, 'footer.rights')}</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: var(--space-2xs) var(--space-m);
+    padding-block: var(--space-l) var(--space-m);
+    border-block-end: 3px double var(--color-rule);
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .tagline {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .masthead :global(.lang-switcher) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  main {
+    padding-block: var(--space-l) var(--space-2xl);
+  }
+
+  .footer {
+    padding-block: var(--space-l);
+    border-block-start: 1px solid var(--color-rule);
+  }
+
+  .skip:focus {
+    position: fixed;
+    inset-block-start: var(--space-s);
+    inset-inline-start: var(--space-s);
+    inline-size: auto;
+    block-size: auto;
+    clip-path: none;
+    padding: var(--space-xs) var(--space-s);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    z-index: 10;
+  }
+</style>

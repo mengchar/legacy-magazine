@@ -1,0 +1,119 @@
+---
+/**
+ * A YouTube or Vimeo video, loaded only when the reader presses play.
+ *
+ * Until then it's a lightweight placeholder: no third-party scripts, cookies
+ * or megabytes of player code on page load. That keeps article pages fast
+ * (an article can hold several videos) and avoids tracking readers who never
+ * watch. YouTube uses its privacy-enhanced domain; Vimeo gets dnt=1.
+ */
+import type { Lang } from '../i18n/ui';
+import { t } from '../i18n/ui';
+
+interface Props {
+  provider: 'youtube' | 'vimeo';
+  /** The video ID from its URL. Missing = placeholder only (sample content). */
+  id?: string;
+  title: string;
+  caption?: string;
+  lang: Lang;
+}
+
+const { provider, id, title, caption, lang } = Astro.props;
+
+const src = !id
+  ? undefined
+  : provider === 'youtube'
+    ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`
+    : `https://player.vimeo.com/video/${encodeURIComponent(id)}?autoplay=1&dnt=1`;
+---
+
+<figure class="video">
+  <div class="frame">
+    {
+      src ? (
+        <button type="button" class="play" data-src={src} data-title={title}>
+          <span class="icon" aria-hidden="true">▶</span>
+          <span class="label">{t(lang, 'video.play', { title })}</span>
+        </button>
+      ) : (
+        <div class="play" role="img" aria-label={title}>
+          <span class="icon" aria-hidden="true">▶</span>
+        </div>
+      )
+    }
+  </div>
+  {caption && <figcaption class="meta">{caption}</figcaption>}
+</figure>
+
+<script>
+  // Swap the placeholder for the real player on click.
+  document.querySelectorAll<HTMLButtonElement>('.video button.play').forEach((button) => {
+    button.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = button.dataset.src!;
+      iframe.title = button.dataset.title ?? '';
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      iframe.allowFullscreen = true;
+      button.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
+</script>
+
+<style>
+  .video {
+    margin: 0;
+  }
+
+  .frame {
+    aspect-ratio: 16 / 9;
+    background: var(--color-ink);
+  }
+
+  .play,
+  .frame :global(iframe) {
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+
+  .play {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: var(--space-s);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    inline-size: 4rem;
+    block-size: 4rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 1.4rem;
+    padding-inline-start: 0.2em;
+  }
+
+  .label {
+    font-family: var(--font-ui);
+    font-size: var(--step--1);
+    padding-inline: var(--space-m);
+    text-align: center;
+  }
+
+  .play:hover .icon,
+  .play:focus-visible .icon {
+    transform: scale(1.06);
+  }
+
+  figcaption {
+    margin-block-start: var(--space-xs);
+  }
+</style>

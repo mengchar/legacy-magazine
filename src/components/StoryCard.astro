@@ -1,0 +1,88 @@
+---
+import { articlePath, type FeedItem } from '../lib/content';
+import { formatDate, getLocale, htmlLang, t, type Lang } from '../i18n/ui';
+import Figure from './Figure.astro';
+
+interface Props {
+  item: FeedItem;
+  /** The language of the page the card sits on. */
+  lang: Lang;
+  lead?: boolean;
+}
+
+const { item, lang, lead = false } = Astro.props;
+const { article, isFallback } = item;
+const Heading = lead ? 'h2' : 'h3';
+---
+
+<article class:list={['card', { lead }]} lang={isFallback ? htmlLang(article.lang) : undefined}>
+  <a class="cover-link" href={articlePath(article)} tabindex="-1" aria-hidden="true">
+    <Figure src={article.cover?.src} alt={article.cover?.alt ?? ''} ratio={lead ? '3 / 2' : '4 / 3'} />
+  </a>
+  <div class="text">
+    <p class="eyebrow">{t(lang, `kind.${article.kind}`)}</p>
+    <Heading class="title">
+      <a href={articlePath(article)}>{article.title}</a>
+    </Heading>
+    <p class="dek">{article.dek}</p>
+    <p class="meta">
+      <time datetime={article.publishedAt}>{formatDate(lang, article.publishedAt)}</time>
+      {isFallback && <span class="fallback" lang={htmlLang(lang)}> · {getLocale(article.lang).label}</span>}
+    </p>
+  </div>
+</article>
+
+<style>
+  .card {
+    display: grid;
+    gap: var(--space-s);
+    align-content: start;
+  }
+
+  .title {
+    font-size: var(--step-1);
+  }
+
+  .title a {
+    text-decoration: none;
+  }
+
+  .title a:hover {
+    text-decoration: underline;
+  }
+
+  .eyebrow,
+  .dek {
+    margin-block-end: var(--space-xs);
+  }
+
+  .eyebrow {
+    margin-block-end: var(--space-2xs);
+  }
+
+  .dek {
+    color: var(--color-ink-muted);
+    margin-block-start: var(--space-xs);
+  }
+
+  .lead {
+    gap: var(--space-m);
+  }
+
+  .lead .title {
+    font-size: var(--step-4);
+  }
+
+  .lead .dek {
+    font-size: var(--step-1);
+    line-height: 1.4;
+    max-inline-size: var(--measure);
+  }
+
+  @media (min-width: 56rem) {
+    .lead {
+      grid-template-columns: 3fr 2fr;
+      align-items: center;
+    }
+  }
+</style>

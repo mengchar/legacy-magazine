@@ -1,0 +1,70 @@
+/*
+ * Design tokens. Every color, font, size and space in the site comes from
+ * here, so the brand can change in one place once it's designed.
+ *
+ * PLACEHOLDER values: neutral editorial defaults until the moodboard and
+ * typefaces are chosen. Typefaces must cover every language's characters.
+ */
+:root {
+  /* Color */
+  --color-paper: #f7f5ef;
+  --color-ink: #141414;
+  --color-ink-muted: #5f5d58;
+  --color-rule: #d9d5ca;
+  --color-accent: #b4372c;
+  --color-placeholder: #e4dfd2;
+
+  /* Type */
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-body: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid type scale: grows with the viewport between phone and desktop */
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1.06rem, 1rem + 0.3vw, 1.2rem);
+  --step-1: clamp(1.3rem, 1.2rem + 0.5vw, 1.6rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.3rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3.4rem);
+  --step-4: clamp(2.6rem, 1.8rem + 4vw, 5.2rem);
+
+  /* Space */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Layout */
+  --measure: 38rem; /* comfortable line length for reading */
+  --page-max: 80rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+/*
+ * Chinese (Simplified). Chinese fonts come FIRST: mixing a Latin face with a
+ * Chinese fallback in one line gives uneven line spacing, and Chinese fonts
+ * include their own matching Latin letters.
+ *
+ * Serif where a good one exists (Songti on Mac, Noto/Source Han Serif where
+ * installed). Windows ships no good Chinese serif (SimSun is thin and hard to
+ * read at text sizes), so it gets Microsoft YaHei, a clean sans, instead.
+ * System fonts on purpose: a Chinese web font is several megabytes.
+ */
+:lang(zh) {
+  --font-display: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --font-body: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --font-ui: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #121212;
+    --color-ink: #ece9e1;
+    --color-ink-muted: #a19d94;
+    --color-rule: #34322e;
+    --color-accent: #e0675a;
+    --color-placeholder: #2a2824;
+  }
+}

@@ -1,0 +1,47 @@
+---
+/**
+ * An image with a reserved aspect ratio. Until real photos exist (or when an
+ * image is missing), it renders a neutral placeholder block of the same size,
+ * so layouts can be judged without content.
+ *
+ * TODO(sanity): build `src` from Sanity's image URL builder with width and
+ * format parameters, and add srcset for responsive sizes.
+ */
+interface Props {
+  src?: string;
+  alt: string;
+  caption?: string;
+  ratio?: string;
+}
+
+const { src, alt, caption, ratio = '3 / 2' } = Astro.props;
+---
+
+<figure style={`--ratio: ${ratio}`}>
+  {
+    src ? (
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
+    ) : (
+      <div class="placeholder" role="img" aria-label={alt} />
+    )
+  }
+  {caption && <figcaption class="meta">{caption}</figcaption>}
+</figure>
+
+<style>
+  figure {
+    margin: 0;
+  }
+
+  img,
+  .placeholder {
+    inline-size: 100%;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+    background: var(--color-placeholder);
+  }
+
+  figcaption {
+    margin-block-start: var(--space-xs);
+  }
+</style>
