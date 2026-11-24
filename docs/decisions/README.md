@@ -11,3 +11,4 @@ One short file per decision that shapes the project: what was chosen, what else 
 | [0005](0005-feed-homepage.md) | Blog-style feed homepage | Accepted |
 | [0006](0006-launch-scope.md) | Small launch scope, $0 running costs | Accepted |
 | [0007](0007-video.md) | Videos on YouTube or Vimeo, loaded on play | Accepted |
+| [0008](0008-sanity-setup.md) | Two folders, standalone Studio, plain Sanity client | Accepted |

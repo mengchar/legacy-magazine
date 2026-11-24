@@ -1,0 +1,32 @@
+{
+  "name": "legacy-magazine-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sanity Studio for Legacy Magazine",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node ./node_modules/sanity/bin/sanity dev",
+    "build": "node ./node_modules/sanity/bin/sanity build",
+    "deploy": "node ./node_modules/sanity/bin/sanity deploy",
+    "schema:deploy": "node ./node_modules/sanity/bin/sanity schemas deploy",
+    "sanity": "node ./node_modules/sanity/bin/sanity",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit"
+  },
+  "dependencies": {
+    "@sanity/document-internationalization": "^6.3.1",
+    "@sanity/icons": "^5.4.0",
+    "@sanity/vision": "^6.25.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.25.0",
+    "sanity-plugin-internationalized-array": "^5.3.10",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.1",
+    "typescript": "^7.0.2"
+  }
+}

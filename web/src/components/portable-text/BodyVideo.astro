@@ -1,0 +1,23 @@
+---
+import type { TypedObjectProps } from 'astro-portabletext/types';
+import { defaultLocale } from '../../i18n/locales.mjs';
+import { isLang, type Lang } from '../../i18n/ui';
+import { parseVideoUrl } from '../../lib/video';
+import VideoEmbed from '../VideoEmbed.astro';
+
+type Props = TypedObjectProps;
+const node = Astro.props.node as unknown as { url?: string; title?: string; caption?: string };
+// Portable Text components don't receive page props, so read the language
+// from the URL prefix (/zh/articles/… → zh) for the play button's label.
+const first = Astro.url.pathname.split('/')[1];
+const lang: Lang = isLang(first) ? first : defaultLocale;
+const video = node.url ? parseVideoUrl(node.url) : null;
+---
+
+{
+  video && (
+    <div class="wide">
+      <VideoEmbed provider={video.provider} id={video.id} title={node.title ?? ''} caption={node.caption} lang={lang} />
+    </div>
+  )
+}

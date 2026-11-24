@@ -1,0 +1,43 @@
+---
+/**
+ * Renders an article body (Sanity Portable Text). Each custom block type and
+ * text style from the Studio schema maps to a component here; anything
+ * unmapped uses astro-portabletext's defaults (paragraphs, lists, bold, italic).
+ */
+import { PortableText } from 'astro-portabletext';
+import type { PortableTextBlock } from '@portabletext/types';
+import BodyFigure from './portable-text/BodyFigure.astro';
+import BodyVideo from './portable-text/BodyVideo.astro';
+import Heading from './portable-text/Heading.astro';
+import Link from './portable-text/Link.astro';
+import Pullquote from './portable-text/Pullquote.astro';
+import Question from './portable-text/Question.astro';
+
+interface Props {
+  blocks: PortableTextBlock[];
+}
+
+const { blocks } = Astro.props;
+
+const components = {
+  type: { figure: BodyFigure, video: BodyVideo, pullquote: Pullquote },
+  block: { h2: Heading, question: Question },
+  mark: { link: Link },
+};
+---
+
+<div class="body">
+  <PortableText value={blocks} components={components} />
+</div>
+
+<style>
+  .body {
+    max-inline-size: var(--measure);
+    margin-inline: auto;
+  }
+
+  .body :global(:where(ul, ol)) {
+    padding-inline-start: var(--space-m);
+    margin-block: 0 var(--space-s);
+  }
+</style>

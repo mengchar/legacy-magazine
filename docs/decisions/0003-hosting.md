@@ -1,6 +1,6 @@
 # 0003: Netlify or Cloudflare Pages, code on GitHub
 
-Date: 2026-11-24 · Status: Accepted (exact host picked at deploy time)
+Date: 2026-11-24 · Status: Accepted (exact host picked at deploy time; builds from web/)
 
 ## Decision
 Host on Netlify or Cloudflare Pages. Code lives in a new GitHub repo; the old site stays live until the domain is switched.

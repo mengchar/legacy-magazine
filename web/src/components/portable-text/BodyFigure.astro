@@ -1,0 +1,11 @@
+---
+import type { TypedObjectProps } from 'astro-portabletext/types';
+import type { ImageRef } from '../../lib/content';
+import Figure from '../Figure.astro';
+type Props = TypedObjectProps;
+const image = Astro.props.node as unknown as ImageRef;
+---
+
+<div class="wide">
+  <Figure image={image} />
+</div>
