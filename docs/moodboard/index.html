@@ -1,0 +1,633 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Light Through Glass</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Nothing+You+Could+Do&family=La+Belle+Aurore&family=Square+Peg&family=Ms+Madi&family=Corinthia&family=Mrs+Saint+Delafield&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Zhi+Mang+Xing&family=Liu+Jian+Mao+Cao&text=%E9%A6%96%E9%A1%B5%E6%96%87%E7%AB%A0%E7%85%A7%E7%89%87%E8%A7%86%E9%A2%91%E8%81%94%E7%B3%BB%E5%85%B3%E4%BA%8E%C2%B7&display=swap">
+<style>
+/* Layout: a neutral wall. Plain gray ground so only the photos and the palette section carry color; photos set in like glass blocks. */
+:root {
+  --ground: #f4f4f2;       /* page ground */
+  --panel: #ffffff;        /* card ground */
+  --line: #dcdcd8;         /* grout lines between photos */
+  --text: #1b1b1a;         /* body text and headings */
+  --muted: #62625e;        /* captions and credits */
+  --label: #454542;        /* small labels */
+  --font-display: "Familjen Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-label: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ground: #141414; --panel: #1d1d1c; --line: #2e2e2c; --text: #ececea; --muted: #a2a29d; --label: #c4c4bf; color-scheme: dark; } }
+:root[data-theme="dark"] { --ground: #141414; --panel: #1d1d1c; --line: #2e2e2c; --text: #ececea; --muted: #a2a29d; --label: #c4c4bf; color-scheme: dark; }
+body { background: var(--ground); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--muted); }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: 1180px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+header.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
+  padding-bottom: 3rem;
+  background: var(--ground);
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow { font-family: var(--font-label); font-size: 13px; letter-spacing: .01em; color: var(--label); }
+h1 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.035em; font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 1; margin: 0 0 .7rem; color: var(--text); text-wrap: balance; }
+.lede { max-width: 62ch; font-size: 1.12rem; color: var(--text); margin: 0; }
+.lede + .lede { margin-top: .8rem; color: var(--muted); font-size: 1rem; }
+/* palette section: her sampled colors, the only flat color on the page */
+.palette { display: grid; gap: 22px; }
+.ramp h3 { font-family: var(--font-display); letter-spacing: -.015em; font-weight: 600; font-size: 1.3rem; margin: 0 0 4px; }
+.ramp > p { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
+.chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; background: var(--line); padding: 4px; border-radius: 6px; }
+.chip { display: grid; grid-template-rows: 96px auto; background: var(--panel); border-radius: 3px; overflow: hidden; min-width: 0; }
+.chip i { display: block; }
+.chip span { padding: 8px 10px 10px; font-family: var(--font-label); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.palette-note { margin: 0; max-width: 70ch; color: var(--muted); }
+@media (max-width: 520px) { .chip { grid-template-rows: 64px auto; } .chip span { font-size: 10.5px; padding: 6px; } }
+
+section { padding-block: 3.5rem 1rem; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; max-width: 70ch; margin-bottom: 1.8rem; }
+h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.025em; font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+.sec-head p { margin: 0; color: var(--muted); }
+
+/* the "wall": photos as blocks with grout between */
+.wall { columns: 3 300px; column-gap: 14px; background: var(--line); padding: 14px; border-radius: 6px; }
+figure { break-inside: avoid; margin: 0 0 14px; background: var(--panel); border-radius: 3px; overflow: hidden; }
+figure:last-child { margin-bottom: 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 14px 16px 16px; display: grid; gap: 6px; }
+figcaption h3, .lookup h3 { font-family: var(--font-display); letter-spacing: -.015em; font-size: 1.3rem !important; font-weight: 600 !important; }
+.hero .eyebrow { margin-bottom: 1.4rem; }
+figcaption h3 { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.25; }
+figcaption .where { font-family: var(--font-label); font-size: 13px; letter-spacing: 0; color: var(--label); }
+figcaption p { margin: 0; font-size: .95rem; color: var(--text); }
+figcaption .credit { font-family: var(--font-label); font-size: 12px; color: var(--muted); line-height: 1.45; }
+figcaption .credit a { color: var(--muted); }
+
+.lookup { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+.lookup article { border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.lookup h3 { margin: 0; font-size: 1.02rem; font-weight: 600; }
+.lookup p { margin: 0; color: var(--muted); font-size: .95rem; }
+.tag { font-family: var(--font-label); font-size: 12px; letter-spacing: .01em; color: var(--label); }
+
+footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-block: 2rem 3rem; color: var(--muted); font-size: .9rem; }
+footer p { max-width: 70ch; margin: 0 0 .5rem; }
+
+@media (max-width: 520px) { .wall { padding: 10px; column-gap: 10px; } figure { margin-bottom: 10px; } }
+
+/* typeface specimens */
+.type-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.type-card { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); padding: 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.specimen, .specimen-sub { font-size-adjust: 0.4; }
+.specimen.zh, .zh + .specimen-sub { font-size-adjust: none; }
+.specimen { font-size: 34px; line-height: 1.25; color: var(--text); overflow-wrap: anywhere; }
+.specimen-sub { font-size: 28px; line-height: 1.25; color: var(--muted); overflow-wrap: anywhere; }
+.specimen.zh { font-size: 34px; }
+.specimen.zh, .zh + .specimen-sub { word-break: keep-all; overflow-wrap: normal; }
+.type-meta { display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 8px; }
+.type-meta h3 { margin: 0; font-family: var(--font-display); font-weight: 600; letter-spacing: -.015em; font-size: 1.1rem; }
+.type-meta p { margin: 0; color: var(--muted); font-size: .92rem; }
+.type-meta a { font-size: .9rem; }
+.type-subhead { font-family: var(--font-display); font-weight: 600; letter-spacing: -.015em; font-size: 1.3rem; margin: 28px 0 12px; }
+.type-note { margin-top: 18px; }
+figcaption .build { margin: 4px 0 0; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+figcaption .build span { display: block; font-size: 12px; color: var(--label); margin-bottom: 2px; }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Light Through Glass</h1>
+    <div class="eyebrow">Legacy Magazine · mood board</div>
+    <p class="lede">Real places and artworks that share the feeling of your design doc. Walls of glass lit from behind, soft mint and teal light, and light you can play like an instrument.</p>
+    <p class="lede">Images from Wikimedia Commons and Unsplash, all under free licenses. Credits are under each one. A few artists don't have free photos, so they're listed at the end with links.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="s-color">
+    <div class="sec-head">
+      <h2 id="s-color">Colors from your references</h2>
+      <div class="eyebrow">Sampled from the photos in your design doc</div>
+      <p>Two ramps, dark to light, picked straight from the two reference photos.</p>
+    </div>
+    <div class="palette">
+      <div class="ramp">
+        <h3>Blue glass</h3>
+        <p>From the glass-block wall photo.</p>
+        <div class="chips">
+          <div class="chip"><i style="background:#273846"></i><span>#273846</span></div>
+          <div class="chip"><i style="background:#4f7e99"></i><span>#4f7e99</span></div>
+          <div class="chip"><i style="background:#7090a5"></i><span>#7090a5</span></div>
+          <div class="chip"><i style="background:#81a5b7"></i><span>#81a5b7</span></div>
+          <div class="chip"><i style="background:#bfd0d7"></i><span>#bfd0d7</span></div>
+        </div>
+      </div>
+      <div class="ramp">
+        <h3>Mint wall</h3>
+        <p>From the curved glowing wall you marked "color scheme maybe."</p>
+        <div class="chips">
+          <div class="chip"><i style="background:#1c3d2d"></i><span>#1c3d2d</span></div>
+          <div class="chip"><i style="background:#47776a"></i><span>#47776a</span></div>
+          <div class="chip"><i style="background:#6dab94"></i><span>#6dab94</span></div>
+          <div class="chip"><i style="background:#70c1af"></i><span>#70c1af</span></div>
+          <div class="chip"><i style="background:#b1efd9"></i><span>#b1efd9</span></div>
+        </div>
+      </div>
+      <p class="palette-note">The pale and middle shades are too light for body text. Text and grout lines would use the darkest shade of each ramp.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-wall">
+    <div class="sec-head">
+      <h2 id="s-wall">The glass-block wall</h2>
+      <div class="eyebrow">Homepage idea 1</div>
+      <p>Grids of glass with dark lines between them, where every piece catches the light differently.</p>
+    </div>
+    <div class="wall">
+      <figure>
+        <img src="img/hermes.jpg" width="1000" height="667" alt="Close view of a wall of large glass blocks glowing amber at night, each block slightly different">
+        <figcaption>
+          <h3>Maison Hermès</h3>
+          <div class="where">Renzo Piano · Ginza, Tokyo · 2001</div>
+          <p>A whole building made of glass blocks that glows like a lantern at night. It's the closest thing to the blue wall in your doc, at building size.</p>
+          <div class="credit">Photo: Basile Morin · <a href="https://commons.wikimedia.org/wiki/File:Exterior_view_of_the_illuminated_facade_of_Maison_Herm%C3%A8s_made_of_glass_blocks,_Ginza,_Tokyo,_Japan.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/richterlight.jpg" width="1000" height="1102" alt="Close-up of a window made of small square panes in blue, pink, yellow and teal">
+        <figcaption>
+          <h3>Cologne Cathedral window</h3>
+          <div class="where">Gerhard Richter · Cologne · 2007</div>
+          <p>About 11,000 squares of colored glass in 72 colors, placed partly at random. It shows how a grid can avoid looking like identical tiles.</p>
+          <div class="credit">Photo: Geolina163 · <a href="https://commons.wikimedia.org/wiki/File:Lichtspiel_Richter_Fenster_K%C3%B6lner_Dom.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/chareau.jpg" width="1000" height="671" alt="A Paris courtyard facade made entirely of square translucent glass blocks in a steel frame">
+        <figcaption>
+          <h3>Maison de Verre</h3>
+          <div class="where">Pierre Chareau · Paris · 1932</div>
+          <p>The classic glass-block house. By day it's a pale, quiet grid. At night it's lit from inside.</p>
+          <div class="credit">Photo: Subrealistsandu · <a href="https://commons.wikimedia.org/wiki/File:Maison_de_verre_Chareau.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/polke3.jpg" width="1000" height="1500" alt="A tall church window filled with thin slices of agate in orange, white, brown and blue, lit from behind">
+        <figcaption>
+          <h3>Agate windows, Grossmünster</h3>
+          <div class="where">Sigmar Polke · Zürich · 2009</div>
+          <p>Thin slices of stone instead of glass, each one a different pattern. It's the "every block is a different glass" idea taken all the way.</p>
+          <div class="credit">Photo: Roland zh · <a href="https://commons.wikimedia.org/wiki/File:Grossm%C3%BCnster_-_Innenansicht_-_Polke-Fenster_2010-08-27_17-56-32.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/dalle.jpg" width="1000" height="750" alt="An arched window of thick chunks of blue, yellow and green glass set in concrete">
+        <figcaption>
+          <h3>Dalle de verre</h3>
+          <div class="where">Église St-Vincent · Castelnau-le-Lez</div>
+          <p>Slab glass: thick chunks of glass set in concrete. The heavy dark lines between pieces are like the grout lines in your reference.</p>
+          <div class="credit">Photo: Roccella263 · <a href="https://commons.wikimedia.org/wiki/File:Dalle_de_verre_-_%C3%A9glise_St._Vincent_-_Castelnau_le_lez.jpg" target="_blank" rel="noopener">CC BY 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/zlin.jpg" width="1000" height="1333" alt="Sunset light glowing through an ordinary wall of glass blocks with dark frames">
+        <figcaption>
+          <h3>An ordinary glass-block wall</h3>
+          <div class="where">Zlín, Czech Republic</div>
+          <p>A plain glass-block wall with low sun behind it. The light is brightest in the middle blocks and fades toward the edges, which the homepage could copy.</p>
+          <div class="credit">Photo: Mark Ahsmann · <a href="https://commons.wikimedia.org/wiki/File:Glass_block_wall_sunlight_nr._21_Zl%C3%ADn.JPG" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/us-glassblocks.jpg" width="1000" height="751" alt="A wall of textured glass blocks, each glowing a slightly different shade of yellow, peach, blue and lilac" loading="lazy">
+        <figcaption>
+          <h3>Colored light through glass blocks</h3>
+          <div class="where">Stamford, Connecticut</div>
+          <p>Ordinary pressed-glass blocks, each catching a slightly different color from outside. It's the closest photo here to a homepage grid where every block looks a little different.</p>
+          <div class="credit">Photo: <a href="https://unsplash.com/@russmurray" target="_blank" rel="noopener">Russ Murray</a> on <a href="https://unsplash.com/photos/wall-of-textured-glass-blocks-with-colored-light-3tbrHA4GgV0" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/us-textured.jpg" width="1000" height="1500" alt="Close-up of hammered glass with rounded facets, glowing orange on one side and pale blue on the other" loading="lazy">
+        <figcaption>
+          <h3>Hammered glass</h3>
+          <div class="where">Close-up</div>
+          <p>Rounded facets break the light into small glowing cells. A good texture for one of the blocks in the grid.</p>
+          <div class="credit">Photo: <a href="https://unsplash.com/@ninjason" target="_blank" rel="noopener">Jason Leung</a> on <a href="https://unsplash.com/photos/abstract-view-of-textured-translucent-glass-IGLNYCWJUGI" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-glow">
+    <div class="sec-head">
+      <h2 id="s-glow">Frosted, soft, lit from behind</h2>
+      <div class="eyebrow">The mint wall · overall mood</div>
+      <p>Light passing through something cloudy, so the surface itself seems to glow.</p>
+    </div>
+    <div class="wall">
+      <figure>
+        <img src="img/akari.jpg" width="1000" height="750" alt="A room full of white paper lamps of different shapes, all glowing warmly">
+        <figcaption>
+          <h3>Akari light sculptures</h3>
+          <div class="where">Isamu Noguchi · since 1951</div>
+          <p>Paper lamps on thin bamboo frames. Paper does what frosted glass does, and the lamps come in many shapes.</p>
+          <div class="credit">Photo: Heartleafphilodendron · <a href="https://commons.wikimedia.org/wiki/File:Akari_light_sculptures.png" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/turrell.jpg" width="1000" height="1332" alt="A round white room with an oval opening to blue sky in the ceiling">
+        <figcaption>
+          <h3>Three Gems</h3>
+          <div class="where">James Turrell · de Young Museum, San Francisco · 2005</div>
+          <p>A Skyspace: a curved room built so the sky looks like a flat, glowing color. It has the same curves and softness as the mint wall.</p>
+          <div class="credit">Photo: Otheralex01 · <a href="https://commons.wikimedia.org/wiki/File:Three_Gems,_James_Turrell_Skyspace,_interior.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/bloch.jpg" width="1000" height="750" alt="A long, low building glowing white at night beside a reflecting pool">
+        <figcaption>
+          <h3>Bloch Building, Nelson-Atkins Museum</h3>
+          <div class="where">Steven Holl · Kansas City · 2007</div>
+          <p>Walls of frosted channel glass with light inside, so at night the whole building glows softly. Holl calls the pieces "lenses."</p>
+          <div class="credit">Photo: Americasroof · <a href="https://commons.wikimedia.org/wiki/File:Nelson-night-lens.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/eliasson.jpg" width="1000" height="750" alt="A circular walkway on a rooftop enclosed by glass panels in a rainbow of colors">
+        <figcaption>
+          <h3>Your rainbow panorama</h3>
+          <div class="where">Olafur Eliasson · ARoS, Aarhus · 2011</div>
+          <p>A ring of colored glass you walk through, so the color of the light changes as you move. It's close to blocks that change as the mouse passes over them.</p>
+          <div class="credit">Photo: Harkolufs · <a href="https://commons.wikimedia.org/wiki/File:Eliasson_Your_rainbow_panorama_1.JPG" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/us-greenhouse.jpg" width="1000" height="1500" alt="A long curved wall of vertical green glass panels, darker at the base and fading to pale mint at the top" loading="lazy">
+        <figcaption>
+          <h3>Curved green glass wall</h3>
+          <div class="where">Shanghai Greenhouse Garden · Pudong, Shanghai</div>
+          <p>A curved wall of green glass that fades from deep green to pale mint. It's very close to the curved mint wall in her reference photo.</p>
+          <div class="credit">Photo: <a href="https://unsplash.com/@declansun" target="_blank" rel="noopener">Declan Sun</a> on <a href="https://unsplash.com/photos/a-curved-wall-of-vertical-green-glass-panels-tqW1meRR-dg" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/us-greendoor.jpg" width="1000" height="1500" alt="A green-painted door with tall panels of vertically ribbed glass" loading="lazy">
+        <figcaption>
+          <h3>Ribbed glass door</h3>
+          <div class="where">Arkhyz, Russia</div>
+          <p>Ribbed glass in a mint-green frame. The ribs blur what's behind into soft vertical stripes.</p>
+          <div class="credit">Photo: <a href="https://unsplash.com/@krosmos" target="_blank" rel="noopener">Ivan Konev</a> on <a href="https://unsplash.com/photos/green-door-with-ribbed-glass-panels-1jKMPdtifmE" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/us-frosted.jpg" width="1000" height="667" alt="Low golden sunlight on a frosted window, with leaf shadows across it" loading="lazy">
+        <figcaption>
+          <h3>Sun through frosted glass</h3>
+          <div class="where">Late light</div>
+          <p>Warm, low sun turns the frosted pane into a glowing surface, with plants drawn on it as soft shadows.</p>
+          <div class="credit">Photo: <a href="https://unsplash.com/@sunnyyoung" target="_blank" rel="noopener">Sunny Young</a> on <a href="https://unsplash.com/photos/sunlight-streams-through-frosted-glass-kXN2kBRI-_k" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-play">
+    <div class="sec-head">
+      <h2 id="s-play">Light you can play</h2>
+      <div class="eyebrow">The piano menu</div>
+      <p>Instruments that join sound and light, like keys that each play a note.</p>
+    </div>
+    <div class="wall">
+      <figure>
+        <img src="img/tenorion.jpg" width="1000" height="750" alt="A square handheld instrument with a grid of glowing white buttons">
+        <figcaption>
+          <h3>Tenori-on</h3>
+          <div class="where">Toshio Iwai and Yamaha · 2007</div>
+          <p>A 16 by 16 grid of light buttons, where each one plays a note when pressed. It's what a glass grid that makes sound might feel like.</p>
+          <div class="credit">Photo: Rich Lem · <a href="https://commons.wikimedia.org/wiki/File:Tenori-on-london-2nd-january-2008.JPG" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/rimington.jpg" width="1000" height="1507" alt="Old illustration of a tall cabinet instrument with a keyboard, built to project colored light">
+        <figcaption>
+          <h3>Color organ</h3>
+          <div class="where">A. Wallace Rimington · London · 1893</div>
+          <p>A keyboard that played colored light instead of sound. Musicians and artists have been building "piano menus" for light for more than a century.</p>
+          <div class="credit">Image: A. Wallace Rimington · <a href="https://commons.wikimedia.org/wiki/File:Rimington%27s_Colour-Organ_2.jpg" target="_blank" rel="noopener">Public domain</a></div>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="lookup">
+      <article>
+        <h3>Thomas Wilfred's Clavilux</h3>
+        <span class="tag">Piano menu</span>
+        <p>From the 1920s on, Wilfred played slow-moving colored light through glass and screens from a keyboard. He called the art form Lumia.</p>
+        <a href="https://en.wikipedia.org/wiki/Thomas_Wilfred" target="_blank" rel="noopener">Read about Wilfred</a>
+      </article>
+      <article>
+        <h3>Roni Horn's cast-glass sculptures</h3>
+        <span class="tag">Mood</span>
+        <p>Thick blocks of teal and aqua glass with frosted tops and clear insides. They're the closest match to the feeling of your doc, but no free photos exist.</p>
+        <a href="https://en.wikipedia.org/wiki/Roni_Horn" target="_blank" rel="noopener">Read about Roni Horn</a>
+      </article>
+      <article>
+        <h3>Saul Leiter</h3>
+        <span class="tag">Photography</span>
+        <p>Color street photos taken through misted and rain-streaked windows. They show what a photo story might look like behind frosted glass.</p>
+        <a href="https://en.wikipedia.org/wiki/Saul_Leiter" target="_blank" rel="noopener">Read about Saul Leiter</a>
+      </article>
+      <article>
+        <h3>Glassmorphism</h3>
+        <span class="tag">On screens</span>
+        <p>The web design style for frosted, see-through panels. Apple's 2025 Liquid Glass is the best-known current example. It's how the site would actually build the glass effect.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-pianos">
+    <div class="sec-head">
+      <h2 id="s-pianos">Glass pianos</h2>
+      <div class="eyebrow">The piano menu, in glass</div>
+      <p>Real pianos and keyboard instruments made of, or played on, glass and crystal.</p>
+    </div>
+    <div class="wall">
+      <figure>
+        <img src="img/schimmelglas.jpg" width="755" height="1000" alt="A grand piano with a fully transparent case, showing the white frame and strings inside" loading="lazy">
+        <figcaption>
+          <h3>Schimmel glass grand</h3>
+          <div class="where">Schimmel · Braunschweig, Germany</div>
+          <p>A concert grand with a clear acrylic case, so the white frame inside seems to glow through it. Schimmel showed its first see-through grand in 1951.</p>
+          <div class="credit">Photo: Schimmel Pianos GmbH · <a href="https://commons.wikimedia.org/wiki/File:Schimmel_Glasfl%C3%BCgel.jpg" target="_blank" rel="noopener">CC BY 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/waterford.jpg" width="1000" height="664" alt="A grand piano sculpted entirely from cut crystal, on display" loading="lazy">
+        <figcaption>
+          <h3>Cut-crystal grand piano</h3>
+          <div class="where">House of Waterford Crystal · Waterford, Ireland</div>
+          <p>A full grand piano shape made from cut crystal, made for display rather than playing. Every facet throws back a different sliver of light, like the glass blocks.</p>
+          <div class="credit">Photo: Chris Gorringe · <a href="https://commons.wikimedia.org/wiki/File:House_of_Waterford_Crystal_-_A_cut_glass_grand_piano_-_geograph.org.uk_-_8220183.jpg" target="_blank" rel="noopener">CC BY-SA 2.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/glasschord.jpg" width="1000" height="640" alt="A small 18th-century keyboard instrument in a wooden case, its keys below a pale green panel" loading="lazy">
+        <figcaption>
+          <h3>Glasschord</h3>
+          <div class="where">Beyer · Paris · 1786</div>
+          <p>A real glass piano: its hammers strike glass bars instead of strings. It's an old answer to "what would a keyboard made of glass sound like."</p>
+          <div class="credit">Photo: Aldercraft · <a href="https://commons.wikimedia.org/wiki/File:1786_Beyer_Glasschord_with_key_hammers_striking_glass_bars_-_front.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/harmonica.jpg" width="1000" height="793" alt="A wooden cabinet holding a row of nested glass bowls on a horizontal rod" loading="lazy">
+        <figcaption>
+          <h3>Glass armonica</h3>
+          <div class="where">Invented by Benjamin Franklin, 1761 · The Met, New York</div>
+          <p>Spinning glass bowls played with wet fingertips. Each bowl is one note, so the rows of glass work a lot like a keyboard.</p>
+          <div class="credit">Photo: The Metropolitan Museum of Art · <a href="https://commons.wikimedia.org/wiki/File:Glass_Harmonica_MET_140376.jpg" target="_blank" rel="noopener">CC0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/us-glasspiano.jpg" width="1000" height="694" alt="A clear glass grand piano lit in the middle of a dark room with a starry ceiling and red carpet" loading="lazy">
+        <figcaption>
+          <h3>Glass grand piano, Montreux Casino</h3>
+          <div class="where">Montreux, Switzerland</div>
+          <p>A see-through grand standing alone in a dark room, lit so it glows against the black. That's close to how a glass key could catch the light against a dark page.</p>
+          <div class="credit">Photo: <a href="https://unsplash.com/@michaldolnik" target="_blank" rel="noopener">Michal Dolnik</a> on <a href="https://unsplash.com/photos/clear-glass-grand-piano-in-room-XkMpEeI3uJ0" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a></div>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="lookup">
+      <article>
+        <h3>Blüthner Crystal Edition</h3>
+        <span class="tag">Glass piano</span>
+        <p>Grand pianos with clear cases in six sizes. The iDyllic model has a fully transparent case.</p>
+        <a href="https://bluthner.co.uk/pianos/design-editions/crystal-edition-piano" target="_blank" rel="noopener">See the Crystal Edition</a>
+      </article>
+      <article>
+        <h3>Schimmel K213 Glas</h3>
+        <span class="tag">Glass piano</span>
+        <p>Schimmel's current clear-case concert grand, with more photos than the one above.</p>
+        <a href="https://www.schimmel-pianos.de/en/art-collection/k-213-glas" target="_blank" rel="noopener">See the K213 Glas</a>
+      </article>
+      <article>
+        <h3>Glass piano keys on screen</h3>
+        <span class="tag">Glassmorphism</span>
+        <p>No polished glassmorphism piano designs turned up, so the menu would be fairly original. The general advice still applies: frosted keys need a busy, colorful backdrop to read as glass, and labels need strong contrast.</p>
+        <a href="https://www.nngroup.com/articles/glassmorphism/" target="_blank" rel="noopener">Read Nielsen Norman Group on glassmorphism</a>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-type">
+    <div class="sec-head">
+      <h2 id="s-type">Handwritten typefaces</h2>
+      <div class="eyebrow">For the piano key labels</div>
+      <p>Handwriting fonts that still look composed, shown with the menu labels in English and Portuguese, then Chinese. All are free on Google Fonts, so they cost nothing to use on the site.</p>
+    </div>
+    <div class="type-grid">
+      <article class="type-card">
+        <div class="specimen" style="font-family: 'Cedarville Cursive', cursive">Home · Articles · Photos</div>
+        <div class="specimen-sub" style="font-family: 'Cedarville Cursive', cursive">Vídeos · Contato · Sobre</div>
+        <div class="type-meta"><h3>Cedarville Cursive</h3><p>Neat, joined school cursive. Reads like a careful handwritten note.</p><a href="https://fonts.google.com/specimen/Cedarville+Cursive" target="_blank" rel="noopener">Google Fonts</a></div>
+      </article>
+      <article class="type-card">
+        <div class="specimen" style="font-family: 'Nothing You Could Do', cursive">Home · Articles · Photos</div>
+        <div class="specimen-sub" style="font-family: 'Nothing You Could Do', cursive">Vídeos · Contato · Sobre</div>
+        <div class="type-meta"><h3>Nothing You Could Do</h3><p>Upright, tidy pen handwriting. The easiest to read of the casual hands.</p><a href="https://fonts.google.com/specimen/Nothing+You+Could+Do" target="_blank" rel="noopener">Google Fonts</a></div>
+      </article>
+      <article class="type-card">
+        <div class="specimen" style="font-family: 'La Belle Aurore', cursive">Home · Articles · Photos</div>
+        <div class="specimen-sub" style="font-family: 'La Belle Aurore', cursive">Vídeos · Contato · Sobre</div>
+        <div class="type-meta"><h3>La Belle Aurore</h3><p>Quick, slanted handwriting with some flair, still readable at label size.</p><a href="https://fonts.google.com/specimen/La+Belle+Aurore" target="_blank" rel="noopener">Google Fonts</a></div>
+      </article>
+      <article class="type-card">
+        <div class="specimen" style="font-family: 'Square Peg', cursive">Home · Articles · Photos</div>
+        <div class="specimen-sub" style="font-family: 'Square Peg', cursive">Vídeos · Contato · Sobre</div>
+        <div class="type-meta"><h3>Square Peg</h3><p>Relaxed, even pen strokes. Informal but tidy.</p><a href="https://fonts.google.com/specimen/Square+Peg" target="_blank" rel="noopener">Google Fonts</a></div>
+      </article>
+      <article class="type-card">
+        <div class="specimen" style="font-family: 'Ms Madi', cursive">Home · Articles · Photos</div>
+        <div class="specimen-sub" style="font-family: 'Ms Madi', cursive">Vídeos · Contato · Sobre</div>
+        <div class="type-meta"><h3>Ms Madi</h3><p>Thin, joined script that looks like a signature.</p><a href="https://fonts.google.com/specimen/Ms+Madi" target="_blank" rel="noopener">Google Fonts</a></div>
+      </article>
+      <article class="type-card">
+        <div class="specimen" style="font-family: 'Corinthia', cursive">Home · Articles · Photos</div>
+        <div class="specimen-sub" style="font-family: 'Corinthia', cursive">Vídeos · Contato · Sobre</div>
+        <div class="type-meta"><h3>Corinthia</h3><p>Light, modern calligraphy with long, graceful strokes.</p><a href="https://fonts.google.com/specimen/Corinthia" target="_blank" rel="noopener">Google Fonts</a></div>
+      </article>
+      <article class="type-card">
+        <div class="specimen" style="font-family: 'Mrs Saint Delafield', cursive">Home · Articles · Photos</div>
+        <div class="specimen-sub" style="font-family: 'Mrs Saint Delafield', cursive">Vídeos · Contato · Sobre</div>
+        <div class="type-meta"><h3>Mrs Saint Delafield</h3><p>Formal flowing script, like a handwritten invitation.</p><a href="https://fonts.google.com/specimen/Mrs+Saint+Delafield" target="_blank" rel="noopener">Google Fonts</a></div>
+      </article>
+      <article class="type-card">
+        <div class="specimen" style="font-family: 'Pinyon Script', cursive">Home · Articles · Photos</div>
+        <div class="specimen-sub" style="font-family: 'Pinyon Script', cursive">Vídeos · Contato · Sobre</div>
+        <div class="type-meta"><h3>Pinyon Script</h3><p>Copperplate calligraphy. The most formal one here.</p><a href="https://fonts.google.com/specimen/Pinyon+Script" target="_blank" rel="noopener">Google Fonts</a></div>
+      </article>
+    </div>
+    <h3 class="type-subhead">Chinese handwriting</h3>
+    <div class="type-grid">
+      <article class="type-card">
+        <div class="specimen zh" style="font-family: 'Long Cang', cursive">首页 · 文章 · 照片</div>
+        <div class="specimen-sub" style="font-family: 'Long Cang', cursive">视频 · 联系 · 关于</div>
+        <div class="type-meta"><h3>Long Cang</h3><p>龙藏体: neat, everyday pen handwriting. The best match for labels.</p><a href="https://fonts.google.com/specimen/Long+Cang" target="_blank" rel="noopener">Google Fonts</a></div>
+      </article>
+      <article class="type-card">
+        <div class="specimen zh" style="font-family: 'Zhi Mang Xing', cursive">首页 · 文章 · 照片</div>
+        <div class="specimen-sub" style="font-family: 'Zhi Mang Xing', cursive">视频 · 联系 · 关于</div>
+        <div class="type-meta"><h3>Zhi Mang Xing</h3><p>Brush-pen running script with more movement. Still readable.</p><a href="https://fonts.google.com/specimen/Zhi+Mang+Xing" target="_blank" rel="noopener">Google Fonts</a></div>
+      </article>
+      <article class="type-card">
+        <div class="specimen zh" style="font-family: 'Liu Jian Mao Cao', cursive">首页 · 文章 · 照片</div>
+        <div class="specimen-sub" style="font-family: 'Liu Jian Mao Cao', cursive">视频 · 联系 · 关于</div>
+        <div class="type-meta"><h3>Liu Jian Mao Cao</h3><p>Wild cursive script (草书). Beautiful, but hard to read, so it's decoration only.</p><a href="https://fonts.google.com/specimen/Liu+Jian+Mao+Cao" target="_blank" rel="noopener">Google Fonts</a></div>
+      </article>
+    </div>
+    <p class="palette-note type-note">Script fonts need to be set fairly large, about 20 pixels or more, to stay readable. If she'd rather use her own handwriting, a service like <a href="https://www.calligraphr.com" target="_blank" rel="noopener">Calligraphr</a> can turn a filled-in handwriting template into a font, but each language needs its own letters written out.</p>
+  </section>
+
+  <section aria-labelledby="s-refract">
+    <div class="sec-head">
+      <h2 id="s-refract">How light moves through glass</h2>
+      <div class="eyebrow">Refraction concepts</div>
+      <p>Ten ways glass bends, splits and throws light, each with a note on how the site could suggest it on screen.</p>
+    </div>
+    <div class="wall">
+      <figure>
+        <img src="img/pencil.jpg" width="697" height="1000" alt="A pencil in a glass of water, appearing broken where it enters the water" loading="lazy">
+        <figcaption>
+          <h3>Refraction</h3>
+          <div class="where">The basic effect</div>
+          <p>Light bends as it passes from air into glass or water, so whatever is behind looks shifted. This is why the pencil seems broken.</p>
+          <p class="build"><span>On screen</span>Bend the image behind a glass panel with an SVG displacement filter. Apple's Liquid Glass bends the content at a panel's edges the same way.</p>
+          <div class="credit">Photo: Meganbeckett27 · <a href="https://commons.wikimedia.org/wiki/File:Pencil_in_glass_of_water_showing_refraction_(cropped).JPG" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/caustics.jpg" width="701" height="1000" alt="Sunlight thrown through a round-paned window onto a dark stairwell wall as bright, glowing patches" loading="lazy">
+        <figcaption>
+          <h3>Caustics</h3>
+          <div class="where">Swiss National Museum · Zürich</div>
+          <p>Curved glass gathers sunlight into bright webs and patches on the wall. These bullseye panes throw a soft, glowing copy of the window.</p>
+          <p class="build"><span>On screen</span>Lay a slowly moving caustic texture (a WebGL shader or a short looping video) over a surface with a lighten blend.</p>
+          <div class="credit">Photo: Jules Verne Times Two · <a href="https://commons.wikimedia.org/wiki/File:Caustics_caused_by_bull%27s-eye_window_with_stained-glass_insets,_Swiss_National_Museum,_Zurich,_Switzerland_julesvernex2.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/oxman.jpg" width="1000" height="672" alt="Lit 3D-printed glass vessels throwing intricate patterns of light onto a dark table" loading="lazy">
+        <figcaption>
+          <h3>Caustics from shaped glass</h3>
+          <div class="where">Neri Oxman and Mediated Matter · 3D-printed glass</div>
+          <p>Glass shaped on purpose so the light it throws makes a pattern. The shape of the glass decides the drawing on the table.</p>
+          <p class="build"><span>On screen</span>Give each glass block its own light pattern, cast onto the grout or the page around it.</p>
+          <div class="credit">Photo: Neri Oxman · <a href="https://commons.wikimedia.org/wiki/File:Caustic_patterns_of_a_3D_printed_glass_structure.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/prism.jpg" width="1000" height="1000" alt="A beam of white light entering a glass prism and leaving as a rainbow" loading="lazy">
+        <figcaption>
+          <h3>Dispersion</h3>
+          <div class="where">Prism</div>
+          <p>White light splits into a rainbow because each color bends a slightly different amount.</p>
+          <p class="build"><span>On screen</span>Separate the red, green and blue channels a few pixels at the edges of glass (SVG color-matrix and offset filters), or run a thin rainbow gradient along an edge.</p>
+          <div class="credit">Photo: Kelvinsong · <a href="https://commons.wikimedia.org/wiki/File:Prism_flat_rainbow_(cropped).jpg" target="_blank" rel="noopener">CC0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/spectrum.jpg" width="642" height="1000" alt="Rainbow light smeared into wavy streaks across a wall by textured glass" loading="lazy">
+        <figcaption>
+          <h3>Dispersion through textured glass</h3>
+          <div class="where">Prism, then handmade glass</div>
+          <p>The same rainbow passed through uneven glass turns into wavy, streaked bands of color.</p>
+          <p class="build"><span>On screen</span>Run the rainbow through a noise-based displacement (SVG turbulence filter) so it ripples like old glass.</p>
+          <div class="credit">Photo: Pittigrilli · <a href="https://commons.wikimedia.org/wiki/File:Light_spectrum_on_a_wall_caused_by_sunlight_going_through_prism_and_then_through_handmade_glass.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/fresnel.jpg" width="1000" height="672" alt="Looking up into a huge lighthouse lens made of concentric glass rings" loading="lazy">
+        <figcaption>
+          <h3>Fresnel lens</h3>
+          <div class="where">Point Reyes Lighthouse · California</div>
+          <p>Rings of glass prisms that bend all the light into one beam. Seen up close, it's a pattern of ribbed, glowing bands.</p>
+          <p class="build"><span>On screen</span>Concentric ribbed textures from repeating radial gradients, brightest toward the center.</p>
+          <div class="credit">Photo: Frank Schulenburg · <a href="https://commons.wikimedia.org/wiki/File:First_order_Fresnel_lens_at_Point_Reyes_lighthouse.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/fiber.jpg" width="1000" height="664" alt="A green laser beam bouncing in a zigzag inside a clear glass rod in the dark" loading="lazy">
+        <figcaption>
+          <h3>Total internal reflection</h3>
+          <div class="where">Light inside an optical fiber</div>
+          <p>Light hitting the inside of glass at a low angle can't get out, so it bounces along and the edges glow.</p>
+          <p class="build"><span>On screen</span>A bright, thin rim along the inside edge of each glass panel (an inset highlight), which is what makes glassmorphism read as glass.</p>
+          <div class="credit">Photo: AZToshkov · <a href="https://commons.wikimedia.org/wiki/File:Propagation_of_light_through_the_core_of_an_optical_fiber._Macro_visualization..JPG" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/bubble.jpg" width="1000" height="750" alt="A soap film swirling with orange, blue and violet bands of color" loading="lazy">
+        <figcaption>
+          <h3>Thin-film iridescence</h3>
+          <div class="where">Soap bubble</div>
+          <p>A very thin film reflects different colors depending on its thickness and your viewing angle, so the colors swirl and shift.</p>
+          <p class="build"><span>On screen</span>A soft, shifting color sheen that moves with the pointer or with scrolling, kept faint so it doesn't fight the photos.</p>
+          <div class="credit">Photo: Pksois23 · <a href="https://commons.wikimedia.org/wiki/File:Thin_Film_Interference_Soap_Bubble.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/dichroic.jpg" width="1000" height="1000" alt="A round wheel of colored glass filters in green, orange, cyan, blue, yellow and pink" loading="lazy">
+        <figcaption>
+          <h3>Dichroic glass</h3>
+          <div class="where">Filter wheel from a projector</div>
+          <p>Coated glass that lets one color through and reflects its opposite, so a piece looks different from the front and the back.</p>
+          <p class="build"><span>On screen</span>Two-color states: a block shows one color at rest and its opposite when it's pressed or hovered.</p>
+          <div class="credit">Photo: Alexey Vazhnov · <a href="https://commons.wikimedia.org/wiki/File:Dichroic_color_wheel_75mm_reflection_PC221864.webp" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/sunwindow.jpg" width="1000" height="750" alt="Low sun through a patterned glass door throwing soft light patterns along a dark hallway" loading="lazy">
+        <figcaption>
+          <h3>Light pools from patterned glass</h3>
+          <div class="where">Low sun through a glass door</div>
+          <p>Patterned glass throws a soft, stretched copy of its pattern across the room. The room becomes part of the glass.</p>
+          <p class="build"><span>On screen</span>A faint, blurred projection of the glass grid falling across the page background behind the content.</p>
+          <div class="credit">Photo: Capvideo · <a href="https://commons.wikimedia.org/wiki/File:Setting_sun_through_ornate_glass_window.JPG" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/us-prism.jpg" width="1000" height="1000" alt="A glass prism on a white surface in hard sunlight, throwing a thin rainbow beside leaf shadows" loading="lazy">
+        <figcaption>
+          <h3>Prism in sunlight</h3>
+          <div class="where">Dispersion, at home</div>
+          <p>A small prism on a table makes a sharp rainbow next to soft leaf shadows. The mix of hard and soft light is a nice mood for photo stories.</p>
+          <div class="credit">Photo: <a href="https://unsplash.com/@renzu_melody" target="_blank" rel="noopener">Artem</a> on <a href="https://unsplash.com/photos/a-prism-refracts-light-into-a-rainbow-spectrum-a18lCneoV4E" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/us-refraction.jpg" width="1000" height="1500" alt="Pebbled frosted glass with blurred blue, red and amber colors behind it" loading="lazy">
+        <figcaption>
+          <h3>Colors behind frosted glass</h3>
+          <div class="where">Diffusion</div>
+          <p>Frosted glass blurs whatever is behind it into soft blobs of color. This is the look of the glass blocks before they clear.</p>
+          <div class="credit">Photo: <a href="https://unsplash.com/@3tnik" target="_blank" rel="noopener">A. C.</a> on <a href="https://unsplash.com/photos/frosted-textured-glass-with-colorful-light-refraction-NqXqLPhdbvU" target="_blank" rel="noopener">Unsplash</a> · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Made for the Legacy Magazine homepage and menu.</p>
+    <p>Photos are from Wikimedia Commons and Unsplash, used under the licenses linked under each one. The artworks belong to their artists.</p>
+  </div>
+</footer>
