@@ -1,0 +1,8 @@
+// Cloudflare Workers settings. The adapter merges these into the config it
+// generates at build time (dist/server/wrangler.json), which is what deploys.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "legacy-magazine",
+  "compatibility_date": "2026-11-24",
+  "observability": { "enabled": true }
+}

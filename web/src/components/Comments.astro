@@ -1,0 +1,214 @@
+---
+/**
+ * Approved comments for one article, and the form to send a new one.
+ *
+ * The list is built with the page, so a newly approved comment appears after
+ * the next build. The form posts to /api/comments, which saves it for her to
+ * approve. The form only shows when Turnstile is configured, and the
+ * Turnstile script loads only once a reader starts filling it in.
+ */
+import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
+import type { Article } from '../lib/content';
+import { formatDate, t } from '../i18n/ui';
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const lang = article.lang;
+const comments = article.comments ?? [];
+
+// Turnstile's own language codes for its widget text.
+const turnstileLanguage = { en: 'en', zh: 'zh-cn', 'pt-br': 'pt-br' }[lang];
+---
+
+<section id="comments" class="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">{t(lang, 'comments.title')}</h2>
+
+  {
+    comments.length > 0 ? (
+      <ol class="list">
+        {comments.map((comment) => (
+          <li>
+            <p class="meta">
+              <strong>{comment.name}</strong> ·{' '}
+              <time datetime={comment.submittedAt}>{formatDate(lang, comment.submittedAt)}</time>
+            </p>
+            <p class="message">{comment.message}</p>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="meta">{t(lang, 'comments.none')}</p>
+    )
+  }
+
+  {
+    PUBLIC_TURNSTILE_SITE_KEY && (
+      <form class="form" method="post" action="/api/comments">
+        <h3>{t(lang, 'comments.formTitle')}</h3>
+
+        <input type="hidden" name="article" value={article.id} />
+        <input type="hidden" name="lang" value={lang} />
+        <input type="hidden" name="slug" value={article.slug} />
+
+        <label>
+          {t(lang, 'comments.name')}
+          <input name="name" required maxlength="80" autocomplete="nickname" />
+        </label>
+        <label>
+          {t(lang, 'comments.message')}
+          <textarea name="message" required maxlength="2000" rows="5" />
+        </label>
+        {/* Hidden from people; bots fill it in and get ignored. */}
+        <label class="trap" aria-hidden="true">
+          Website
+          <input name="website" tabindex="-1" autocomplete="off" />
+        </label>
+
+        <div class="cf-turnstile" data-sitekey={PUBLIC_TURNSTILE_SITE_KEY} data-language={turnstileLanguage} />
+        <p class="meta">{t(lang, 'comments.moderated')}</p>
+        <button type="submit">{t(lang, 'comments.submit')}</button>
+        <p class="notice sent" role="status" hidden>{t(lang, 'comments.sent')}</p>
+        <p class="notice error" role="alert" hidden>{t(lang, 'comments.error')}</p>
+      </form>
+    )
+  }
+</section>
+
+<script>
+  type Result = 'sent' | 'error';
+  declare global {
+    interface Window {
+      turnstile?: { reset: () => void };
+    }
+  }
+
+  const form = document.querySelector<HTMLFormElement>('.comments form');
+
+  function show(result: Result) {
+    form?.querySelectorAll<HTMLElement>('.notice').forEach((notice) => {
+      notice.hidden = !notice.classList.contains(result);
+    });
+  }
+
+  // Without JavaScript the endpoint redirects back with ?comment=sent|error.
+  const fromRedirect = new URLSearchParams(location.search).get('comment');
+  if (fromRedirect === 'sent' || fromRedirect === 'error') {
+    show(fromRedirect);
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
+
+  if (form) {
+    // Load Turnstile only for readers who start a comment.
+    form.addEventListener(
+      'focusin',
+      () => {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+        script.async = true;
+        document.head.append(script);
+      },
+      { once: true },
+    );
+
+    // Send in the background so the text stays in the form if it fails.
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button');
+      if (button) button.disabled = true;
+      let result: Result = 'error';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        result = ((await response.json()) as { result: Result }).result;
+      } catch {
+        // Network failure: keep 'error'.
+      }
+      show(result);
+      if (result === 'sent') form.reset();
+      // A Turnstile token works once; get a fresh one for the next try.
+      window.turnstile?.reset();
+      if (button) button.disabled = false;
+    });
+  }
+</script>
+
+<style>
+  .comments {
+    max-inline-size: var(--measure);
+    margin: var(--space-xl) auto 0;
+    padding-block-start: var(--space-l);
+    border-block-start: 1px solid var(--color-rule);
+  }
+
+  h2 {
+    font-size: var(--step-2);
+    margin-block-end: var(--space-m);
+  }
+
+  h3 {
+    font-size: var(--step-1);
+    margin-block-end: var(--space-s);
+  }
+
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-l);
+  }
+
+  .list li + li {
+    margin-block-start: var(--space-m);
+  }
+
+  .message {
+    margin-block-start: var(--space-2xs);
+    white-space: pre-line;
+  }
+
+  .form {
+    display: grid;
+    gap: var(--space-s);
+    margin-block-start: var(--space-l);
+  }
+
+  label {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  input,
+  textarea {
+    font: inherit;
+    padding: var(--space-2xs) var(--space-xs);
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  button {
+    justify-self: start;
+    font: inherit;
+    padding: var(--space-xs) var(--space-m);
+    border: 0;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    cursor: pointer;
+  }
+
+  .notice {
+    padding: var(--space-xs) var(--space-s);
+    border-inline-start: 3px solid var(--color-accent);
+    background: var(--color-placeholder);
+  }
+
+  .trap {
+    position: absolute;
+    inset-inline-start: -100vw;
+  }
+</style>

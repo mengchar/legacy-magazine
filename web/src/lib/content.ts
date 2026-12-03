@@ -42,6 +42,16 @@ export interface Article {
   collection?: string;
   /** Portable Text: rendered by components/ArticleBody.astro. */
   body: PortableTextBlock[];
+  /** Approved (published) comments, oldest first. */
+  comments?: Comment[];
+}
+
+/** A reader's comment. Only published ones (approved in the Studio) arrive here. */
+export interface Comment {
+  id: string;
+  name: string;
+  message: string;
+  submittedAt: string; // ISO datetime
 }
 
 /** A feed entry: either a native article or the original of an untranslated one. */
@@ -68,7 +78,10 @@ const ARTICLES_QUERY = defineQuery(`
     "body": coalesce(body[]{
       ...,
       _type == "figure" => { ..., asset->{ _id, url, metadata { dimensions } } }
-    }, [])
+    }, []),
+    "comments": *[_type == "comment" && article._ref == ^._id] | order(submittedAt asc) {
+      "id": _id, name, message, submittedAt
+    }
   }
 `);
 

@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Cloudflare local dev secrets and state
+.dev.vars
+.wrangler/

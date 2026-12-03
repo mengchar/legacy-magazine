@@ -50,6 +50,10 @@ export const sampleArticles: Article[] = [
       img('Placeholder photograph', 'Captions are translated along with the text.'),
       p('The final paragraph closes the piece.'),
     ],
+    comments: [
+      { id: 'c1', name: 'Ana', message: 'A sample comment, to check how approved comments look.', submittedAt: '2026-11-21T10:00:00Z' },
+      { id: 'c2', name: 'Wei', message: 'A second, longer sample comment.\nIt has a line break, which should be kept.', submittedAt: '2026-11-22T15:30:00Z' },
+    ],
   },
   {
     id: 'sample-1-zh',

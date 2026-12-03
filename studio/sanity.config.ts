@@ -1,6 +1,7 @@
 import {defineConfig, type Template} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
+import {structure} from './structure'
 import {documentInternationalization} from '@sanity/document-internationalization'
 import {schemaTypes} from './schemaTypes'
 import {baseLanguage, languages} from './languages'
@@ -16,7 +17,7 @@ export default defineConfig({
   dataset: 'production',
 
   plugins: [
-    structureTool(),
+    structureTool({structure}),
     // One document per language, linked by a shared translation record.
     // Adds a "Translations" menu to each article to create or open the other
     // language versions side by side.
@@ -47,7 +48,8 @@ export default defineConfig({
   document: {
     newDocumentOptions: (prev) => [
       // Drop the default entries: they'd create articles with no language.
-      ...prev.filter((item) => !LOCALIZED_TYPES.includes(item.templateId)),
+      // Drop comments too: only readers create those, from the website.
+      ...prev.filter((item) => !LOCALIZED_TYPES.includes(item.templateId) && item.templateId !== 'comment'),
       ...LOCALIZED_TYPES.map((schemaType) => ({
         templateId: `${schemaType}-${baseLanguage}`,
         parameters: {language: baseLanguage},
