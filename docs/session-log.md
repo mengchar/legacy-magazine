@@ -15,11 +15,17 @@ Update this section whenever it changes.
 - Branches: `main` holds the site. `docs/moodboard` holds the design exploration (mood boards and prototypes, see 2026-12-02); not merged.
 - Studio: live at https://legacynarrative.sanity.studio (schema deployed 2026-12-02).
 - Sanity: she's an Administrator on the project; the Editor token for comments exists (kept by Charles, not in the repo).
-- Waiting on Charles: Turnstile widget, connecting the repo to Workers, putting the token in Cloudflare's secrets.
+- Hosting: the repo is connected to Cloudflare Workers Builds. The Worker `legacy-narrative` builds from `main` and is live at https://legacy-narrative.mengchar.workers.dev (first build 2026-12-02).
+- Waiting on Charles: confirm the runtime secrets (`TURNSTILE_SECRET_KEY`, `SANITY_WRITE_TOKEN`) and the `PUBLIC_TURNSTILE_SITE_KEY` build variable are set; add the workers.dev address to the Turnstile widget's hostnames.
 - Waiting on her: homepage choice (glass grid or tabletop games), what the homepage shows with no articles, contact form or email, how much sound, handwritten labels per language. Questions are in the Notion brief under "Still open".
 - Next: send one real comment end to end, show her the prototypes on `docs/moodboard`, then build the chosen homepage and the piano menu.
 
 ## Entries
+
+### 2026-12-02 · main device (evening)
+
+- First Cloudflare build is live at https://legacy-narrative.mengchar.workers.dev. Checked: `/` redirects to `/en/`; all three languages show the empty state; unknown pages return 404; no console errors; canonical and hreflang links use legacynarrative.me. The comment endpoint rejects bad requests and catches the bot trap. Whether the secrets are set can't be seen from outside.
+- The Worker on Cloudflare is named `legacy-narrative`, so `web/wrangler.jsonc` now uses that name too. Otherwise a local `npm run deploy` would create a second Worker without the secrets.
 
 ### 2026-12-02 · main device (later)
 

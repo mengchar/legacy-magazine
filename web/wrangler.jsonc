@@ -2,7 +2,8 @@
 // generates at build time (dist/server/wrangler.json), which is what deploys.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "legacy-magazine",
+  // Must match the Worker's name on Cloudflare (legacy-narrative.mengchar.workers.dev).
+  "name": "legacy-narrative",
   "compatibility_date": "2026-11-24",
   "observability": { "enabled": true }
 }
