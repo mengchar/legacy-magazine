@@ -1,0 +1,501 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glass Wave Keys</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600&family=Schibsted+Grotesk:wght@400;500&family=Nothing+You+Could+Do&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&text=%E9%A6%96%E9%A1%B5%E6%96%87%E7%AB%A0%E7%85%A7%E7%89%87%E8%A7%86%E9%A2%91%E8%81%94%E7%B3%BB%E5%85%B3%E4%BA%8E&display=swap">
+<style>
+/* Layout: one dark stage where glass glows best; a short header above and a control strip below. Single dark look on purpose. */
+:root {
+  --ground: #0c1513;       /* night ground */
+  --stage: #0f1c19;        /* stage ground */
+  --line: #22352f;         /* borders */
+  --text: #e4f3ec;
+  --muted: #93ada4;
+  --mint-1: #1c3d2d; --mint-3: #6dab94; --mint-4: #70c1af; --mint-5: #b1efd9;
+  --blue-1: #273846; --blue-3: #7090a5; --blue-5: #bfd0d7;
+  --ink: #0a121a;          /* smoked glass for the black keys */
+  --font-display: "Familjen Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+body { background: var(--ground); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 3rem; display: grid; gap: 18px; }
+h1 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.035em; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1; margin: 0; text-wrap: balance; }
+.label { font-size: 13px; color: var(--mint-4); }
+.intro { margin: 0; max-width: 64ch; color: var(--muted); }
+.stage { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background:
+  radial-gradient(55% 70% at 25% 30%, color-mix(in srgb, var(--mint-3) 16%, transparent), transparent 70%),
+  radial-gradient(45% 60% at 80% 75%, color-mix(in srgb, var(--blue-3) 16%, transparent), transparent 70%),
+  var(--stage); }
+.stage { display: grid; grid-template-columns: minmax(240px, 360px) minmax(0, 1fr); }
+canvas { display: block; width: 100%; height: clamp(520px, 84vh, 880px); touch-action: none; cursor: default; }
+/* stand-in for the page the menu sits beside */
+.page-mock { border-inline-start: 1px solid var(--line); padding: 40px clamp(20px, 4vw, 56px); display: grid; gap: 14px; align-content: start; min-width: 0; }
+.page-mock .label { color: var(--muted); }
+.page-mock h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 600; letter-spacing: -.03em; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.05; color: var(--text); }
+.page-mock i { display: block; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--mint-5) 10%, transparent); }
+.page-mock .block { height: 180px; border-radius: 8px; margin-block: 10px; background: color-mix(in srgb, var(--blue-3) 12%, transparent); border: 1px solid var(--line); }
+@media (max-width: 640px) { .stage { grid-template-columns: minmax(0, 1fr); } .page-mock { display: none; } canvas { height: clamp(600px, 175vw, 820px); } }
+canvas:focus-visible { outline: 2px solid var(--mint-5); outline-offset: -4px; }
+/* light rays are drawn on a layer over the whole stage, so they can reach into the page */
+#rays { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.controls label { display: flex; align-items: center; gap: 10px; font-size: .92rem; color: var(--muted); }
+input[type="range"] { accent-color: var(--mint-4); width: 140px; max-width: 40vw; }
+.btn { font: inherit; font-size: .92rem; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+.btn:hover { border-color: var(--mint-3); }
+.btn:focus-visible, input:focus-visible { outline: 2px solid var(--mint-5); outline-offset: 2px; }
+.btn[aria-pressed="true"] { border-color: var(--mint-4); color: var(--mint-5); }
+.langs { display: flex; flex-wrap: wrap; gap: 6px; }
+.hint { margin: 0; font-size: .88rem; color: var(--muted); max-width: 70ch; }
+kbd { font-family: inherit; font-size: .85em; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--text); }
+</style>
+
+<main class="wrap">
+  <div class="label">Legacy Magazine · prototype</div>
+  <h1>Glass Wave Keys</h1>
+  <p class="intro">A keyboard of soft glass keys running down the left edge like a sidebar menu, bent into a wave and seen from above at an angle. Press a key and it sinks and glows, while its own piano note rings out into a long reverb. Six black keys carry handwritten menu labels, laid out like her sketch: Home, Articles, Photos and Videos, a gap, then Contact and About. Pressing one opens that page beside the keys. Press a label and a mist drifts up from its letters. Switch the menu between English, Chinese and Portuguese below the keys. The colors come from her mint wall and blue glass photos.</p>
+  <div class="stage">
+    <canvas id="keys" tabindex="0" aria-label="Glass piano keys used as a menu. Six black keys are labeled Home, Articles, Photos, Videos, Contact and About. Click or tap a key to play it, or use the A to apostrophe keys for white keys and W, E, T, Y, U, O, P for black keys."></canvas>
+    <div class="page-mock" aria-live="polite">
+      <span class="label" id="page-kicker">Page content</span>
+      <h2 id="page-title">Where the article would go</h2>
+      <i style="width: 92%"></i><i style="width: 86%"></i><i style="width: 64%"></i>
+      <div class="block"></div>
+      <i style="width: 90%"></i><i style="width: 78%"></i><i style="width: 84%"></i><i style="width: 40%"></i>
+    </div>
+    <canvas id="rays" aria-hidden="true"></canvas>
+  </div>
+  <div class="controls">
+    <div class="langs" role="group" aria-label="Menu language">
+      <button class="btn" type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+      <button class="btn" type="button" data-lang="zh-Hans" lang="zh-Hans" aria-pressed="false">中文</button>
+      <button class="btn" type="button" data-lang="pt-BR" lang="pt-BR" aria-pressed="false">Português</button>
+    </div>
+    <button class="btn" type="button" id="sound" aria-pressed="true">Sound on</button>
+    <button class="btn" type="button" id="ripple">Send a ripple</button>
+    <label for="wave">Wave <input type="range" id="wave" min="0" max="2.4" step="0.05" value="1.3"></label>
+    <label for="drift">Drift <input type="range" id="drift" min="0" max="0.35" step="0.01" value="0.14"></label>
+  </div>
+  <p class="hint">Click, tap or drag across the keys. On a keyboard, <kbd>A</kbd> to <kbd>'</kbd> play the white keys and <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> <kbd>O</kbd> <kbd>P</kbd> play the black ones, from the bass at the bottom upward. "Wave" bends the column of keys; "Drift" sets how much the keys bob when nobody is playing.</p>
+</main>
+
+<script>
+(() => {
+  const canvas = document.getElementById('keys');
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const hex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  const P = { mint5: hex(css('--mint-5')), mint4: hex(css('--mint-4')), mint3: hex(css('--mint-3')), mint1: hex(css('--mint-1')), blue5: hex(css('--blue-5')), blue3: hex(css('--blue-3')), blue1: hex(css('--blue-1')), ink: hex(css('--ink')), stage: hex(css('--stage')) };
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+  /* geometry, in key units */
+  const COS = Math.cos(Math.PI / 6), SIN = Math.sin(Math.PI / 6);
+  const WHITES = 15, KW = 1.3, GAP = 0.08, KL = 5, KH = 0.85, BW = 1.0, BL = 3.2, BH = 0.6, BASE = 0.35;
+  const steps = [0, 2, 4, 5, 7, 9, 11];
+  const keys = [];
+  for (let i = 0; i < WHITES; i++) {
+    const x0 = i * (KW + GAP);
+    keys.push({ black: false, x0, x1: x0 + KW, len: KL, h: KH, midi: 60 + 12 * Math.floor(i / 7) + steps[i % 7], e: 0 });
+  }
+  for (let i = 0; i < WHITES - 1; i++) {
+    if (![0, 1, 3, 4, 5].includes(i % 7)) continue;
+    const c = i * (KW + GAP) + KW + GAP / 2;
+    keys.push({ black: true, x0: c - BW / 2, x1: c + BW / 2, len: BL, h: BH, midi: 61 + 12 * Math.floor(i / 7) + steps[i % 7], e: 0 });
+  }
+  // flip the order so the treble sits at the top of the column and the bass at the bottom
+  const SPAN = (WHITES - 1) * (KW + GAP) + KW;
+  keys.forEach(k => { const x0 = SPAN - k.x1, x1 = SPAN - k.x0; k.x0 = x0; k.x1 = x1; });
+  keys.forEach(k => k.xc = (k.x0 + k.x1) / 2);
+  // her sketch: Home, Articles, Photos and Videos from the top, a gap, then Contact and About
+  const MENU = { 82: 'home', 80: 'articles', 78: 'photos', 75: 'videos', 70: 'contact', 68: 'about' };
+  keys.forEach(k => { if (MENU[k.midi]) k.menu = MENU[k.midi]; });
+  /* the site's three languages; the handwriting font changes with the language */
+  const LANGS = {
+    en: { home: 'Home', articles: 'Articles', photos: 'Photos', videos: 'Videos', contact: 'Contact', about: 'About', opened: 'You opened',
+          font: '"Nothing You Could Do", "Bradley Hand", "Segoe Print", cursive', size: 32 },
+    'zh-Hans': { home: '首页', articles: '文章', photos: '照片', videos: '视频', contact: '联系', about: '关于', opened: '你打开了',
+          font: '"Long Cang", "Kaiti SC", "STKaiti", cursive', size: 30 },
+    'pt-BR': { home: 'Início', articles: 'Artigos', photos: 'Fotos', videos: 'Vídeos', contact: 'Contato', about: 'Sobre', opened: 'Você abriu',
+          font: '"Nothing You Could Do", "Bradley Hand", "Segoe Print", cursive', size: 32 }
+  };
+  let lang = 'en';
+  try { const saved = localStorage.getItem('glass-keys-lang'); if (LANGS[saved]) lang = saved; } catch {}
+  const labelOf = k => k.menu ? LANGS[lang][k.menu] : null;
+  if (document.fonts) Object.values(LANGS).forEach(L => document.fonts.load(`24px ${L.font}`, L.home).catch(() => {}));
+  const whiteKeys = keys.filter(k => !k.black), blackKeys = keys.filter(k => k.black);
+
+  let waveAmp = 1.3, drift = reduce ? 0 : 0.14;
+  // each key is pushed along its length by as much as it sits along the row, which turns the row
+  // into a column running straight down the screen; the wave then bends that column sideways
+  const yOff = x => x + waveAmp * Math.sin(x * 0.42);
+  const pulses = [];
+  let hover = null, t = 0, last = performance.now();
+
+  /* projection */
+  let s = 40, ox = 0, oy = 0, cw = 0, ch = 0, dpr = 1;
+  // mirrored isometric view: the keys point to the right, like a menu along the left edge
+  const proj = (x, y, z) => [ox + (y - x) * COS * s, oy + (x + y) * SIN * s - z * s];
+  function fit() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = canvas.getBoundingClientRect(); cw = r.width; ch = r.height;
+    canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    const maxWave = 2.4;
+    keys.forEach(k => [k.x0, k.x1].forEach(x => [k.xc - maxWave, k.xc + k.len + maxWave].forEach(y => [0, BASE + KH + BH + 0.6].forEach(z => {
+      const px = (y - x) * COS, py = (x + y) * SIN - z;
+      minX = Math.min(minX, px); maxX = Math.max(maxX, px); minY = Math.min(minY, py); maxY = Math.max(maxY, py);
+    }))));
+    const pad = Math.max(18, cw * 0.04);
+    s = Math.min((cw - pad * 2) / (maxX - minX), (ch - pad * 2) / (maxY - minY));
+    ox = (cw - (maxX + minX) * s) / 2; oy = (ch - (maxY + minY) * s) / 2;
+  }
+
+  /* motion: idle drift plus ripples spreading from pressed keys */
+  function lift(k) {
+    let z = drift * Math.sin(t * 1.6 - k.xc * 0.55), energy = 0;
+    for (const p of pulses) {
+      const dt = t - p.t0;
+      if (p.key) {
+        // a pressed key sinks, glows and settles back on its own, without disturbing its neighbors
+        if (p.key !== k) continue;
+        const press = Math.exp(-dt * 3.2) * (1 - Math.exp(-dt * 40));
+        z -= p.str * press;
+        energy = Math.max(energy, Math.exp(-dt * 2.4));
+        continue;
+      }
+      const d = Math.abs(k.xc - p.x);
+      if (d > dt * 7) continue;
+      const amp = p.str * Math.exp(-dt * 1.9) * Math.exp(-d * 0.16);
+      z -= amp * Math.cos(dt * 8.5 - d * 1.15);
+      energy = Math.max(energy, amp / p.str);
+    }
+    return { z, energy };
+  }
+
+  function poly(pts) { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); }
+
+  function drawKey(k, zBase) {
+    const { z: dz, energy } = lift(k);
+    k.e = Math.min(1, energy + (hover === k ? 0.35 : 0));
+    const y0 = yOff(k.xc), y1 = y0 + k.len, x0 = k.x0, x1 = k.x1;
+    const z0 = Math.max(0.04, zBase + dz), z1 = z0 + k.h;
+    const p = (x, y, z) => proj(x, y, z);
+    const tint2 = k.black ? P.blue1 : P.blue5;
+    const a = k.black ? 2.2 : 1;
+    const e = k.e;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+
+    // soft light the glass throws on the floor
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.shadowColor = rgba(P.mint4, 0.4 + 0.4 * e);
+    ctx.shadowBlur = s * (1 + e);
+    poly([p(x0 + .35, y0 + .5, 0), p(x1 + .35, y0 + .5, 0), p(x1 + .35, y1 + .5, 0), p(x0 + .35, y1 + .5, 0)]);
+    ctx.fillStyle = rgba(k.black ? P.blue3 : P.mint4, 0.04 + 0.3 * e);
+    ctx.fill();
+    ctx.restore();
+
+    // back faces, very faint, so the glass reads as see-through
+    ctx.lineWidth = 0.8;
+    const back = [
+      [p(x0, y0, z0), p(x1, y0, z0), p(x1, y1, z0), p(x0, y1, z0)],
+      [p(x0, y0, z1), p(x0, y1, z1), p(x0, y1, z0), p(x0, y0, z0)],
+      [p(x0, y0, z1), p(x1, y0, z1), p(x1, y0, z0), p(x0, y0, z0)]
+    ];
+    back.forEach(f => { poly(f); ctx.fillStyle = rgba(tint2, 0.04 * a); ctx.fill(); ctx.strokeStyle = rgba(P.blue5, 0.07); ctx.stroke(); });
+
+    // edges are thin, low-contrast and slightly blurred so the glass looks soft rather than cut
+    const edge = k.black ? P.blue3 : P.mint5;
+    const softEdge = (col, al) => { ctx.save(); ctx.shadowColor = rgba(col, al * 0.8); ctx.shadowBlur = 5; ctx.strokeStyle = rgba(col, al); ctx.lineWidth = 0.9; ctx.stroke(); ctx.restore(); };
+
+    // right face (+x)
+    const rt = [p(x1, y0, z1), p(x1, y1, z1), p(x1, y1, z0), p(x1, y0, z0)];
+    poly(rt);
+    ctx.fillStyle = k.black ? rgba(P.ink, 0.78) : rgba(P.blue3, 0.18 + 0.16 * e); ctx.fill();
+    softEdge(k.black ? P.blue3 : P.blue5, 0.26 + 0.25 * e);
+
+    // front face (+y), with a faint, blurred rainbow along its bottom edge
+    const fr = [p(x0, y1, z1), p(x1, y1, z1), p(x1, y1, z0), p(x0, y1, z0)];
+    poly(fr);
+    ctx.fillStyle = k.black ? rgba(P.blue1, 0.82) : rgba(P.mint3, 0.24 + 0.2 * e); ctx.fill();
+    softEdge(edge, 0.3 + 0.3 * e);
+    const g = ctx.createLinearGradient(fr[3][0], fr[3][1], fr[2][0], fr[2][1]);
+    ['#ff8f8f', '#ffe08f', '#a8ffb2', '#8fe0ff', '#c6a8ff'].forEach((c, i) => g.addColorStop(i / 4, c));
+    ctx.save(); ctx.globalAlpha = 0.1 + 0.3 * e; ctx.strokeStyle = g; ctx.lineWidth = 1.4; ctx.filter = 'blur(1px)';
+    ctx.beginPath(); ctx.moveTo(fr[3][0], fr[3][1] - 1); ctx.lineTo(fr[2][0], fr[2][1] - 1); ctx.stroke(); ctx.restore();
+
+    // top face
+    const top = [p(x0, y0, z1), p(x1, y0, z1), p(x1, y1, z1), p(x0, y1, z1)];
+    poly(top);
+    const tg = ctx.createLinearGradient(top[0][0], top[0][1], top[2][0], top[2][1]);
+    if (k.black) {
+      tg.addColorStop(0, rgba(P.ink, 0.78));
+      tg.addColorStop(1, rgba(P.blue1, 0.86));
+    } else {
+      tg.addColorStop(0, rgba(P.mint5, 0.2 + 0.28 * e));
+      tg.addColorStop(1, rgba(P.blue5, 0.34 + 0.28 * e));
+    }
+    ctx.fillStyle = tg; ctx.fill();
+    if (e > 0.02) { ctx.save(); ctx.shadowColor = rgba(P.mint5, 0.8); ctx.shadowBlur = 22 * e; ctx.strokeStyle = rgba(P.mint5, 0.4 * e); ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore(); }
+    softEdge(edge, 0.36 + 0.3 * e);
+
+    // handwritten label lying flat on the key's top, running along its length
+    const label = labelOf(k);
+    if (label) {
+      const unit = s / 40, o = p(k.xc, y0 + 0.35, z1);
+      ctx.save();
+      ctx.setTransform(dpr * COS * unit, dpr * SIN * unit, -dpr * COS * unit, dpr * SIN * unit, dpr * o[0], dpr * o[1]);
+      ctx.font = `${LANGS[lang].size}px ${LANGS[lang].font}`;
+      ctx.textBaseline = 'middle';
+      const maxW = (k.len - 0.6) * 40, w = Math.min(ctx.measureText(label).width, maxW);
+      // glow: a wide soft mint halo, a tighter bright one, then crisp letters on top;
+      // it brightens and spreads while the key is pressed or hovered
+      ctx.fillStyle = rgba(P.mint4, 0.55 + 0.35 * e);
+      ctx.shadowColor = rgba(P.mint4, 0.9);
+      ctx.shadowBlur = (0.45 + 0.6 * e) * s * dpr;
+      ctx.fillText(label, 0, 1, maxW);
+      ctx.fillStyle = rgba([238, 255, 248], 0.95);
+      ctx.shadowColor = rgba(P.mint5, 0.95);
+      ctx.shadowBlur = (0.16 + 0.2 * e) * s * dpr;
+      ctx.fillText(label, 0, 1, maxW);
+      ctx.shadowBlur = 0;
+      ctx.fillText(label, 0, 1, maxW);
+      ctx.restore();
+      // remember where the label sits on screen, for the light rays drawn over everything
+      k.ray = { a: o, b: p(k.xc, y0 + 0.35 + w / 40, z1), o, e, label, font: `${LANGS[lang].size}px ${LANGS[lang].font}`, maxW };
+    } else k.ray = null;
+
+    // soft front rim and a blurred glint that drifts along the key
+    ctx.save();
+    ctx.filter = 'blur(1.2px)';
+    ctx.strokeStyle = rgba([255, 255, 255], 0.42); ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(top[3][0], top[3][1]); ctx.lineTo(top[2][0], top[2][1]); ctx.stroke();
+    const f = ((t * 0.07 + k.xc * 0.04) % 1);
+    const gy = y0 + f * k.len, gx = x0 + 0.2;
+    ctx.filter = 'blur(2.5px)';
+    ctx.strokeStyle = rgba([255, 255, 255], 0.14 + 0.2 * e); ctx.lineWidth = 3;
+    ctx.beginPath(); const g0 = p(gx, gy, z1), g1 = p(x1 - 0.2, Math.min(gy + 0.9, y1), z1);
+    ctx.moveTo(g0[0], g0[1]); ctx.lineTo(g1[0], g1[1]); ctx.stroke();
+    ctx.restore();
+
+    k.hit = [top, fr, rt];          // the whole visible key counts as a tap target, not just its top
+    k.top = z1;
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cw, ch);
+    const order = arr => arr.slice().sort((a, b) => (a.xc + yOff(a.xc)) - (b.xc + yOff(b.xc)));
+    order(whiteKeys).forEach(k => drawKey(k, BASE));
+    order(blackKeys).forEach(k => drawKey(k, BASE + KH));
+    drawRays();
+  }
+
+  /* a light layer over the whole stage, used for the mist */
+  const rays = document.getElementById('rays'), rctx = rays.getContext('2d'), stageEl = rays.parentElement;
+  let rw = 0, rh = 0, offX = 0, offY = 0;
+  function fitRays() {
+    const sr = stageEl.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+    rw = sr.width; rh = sr.height; offX = cr.left - sr.left; offY = cr.top - sr.top;
+    rays.width = Math.round(rw * dpr); rays.height = Math.round(rh * dpr);
+  }
+  /* mist: when a labeled key is pressed, soft puffs lift off the letters and drift upward,
+     spreading and fading as they rise */
+  const mist = [];
+  let mistT = 0;
+  function puffMist(k) {
+    if (!k.ray) return;
+    const { a, b } = k.ray;
+    for (let i = 0; i < 46; i++) {
+      const u = Math.random();
+      mist.push({
+        x: a[0] + (b[0] - a[0]) * u + offX + (Math.random() - 0.5) * s * 0.25,
+        y: a[1] + (b[1] - a[1]) * u + offY + (Math.random() - 0.5) * s * 0.2,
+        vy: -s * (0.7 + Math.random() * 0.9), sway: Math.random() * 6.28, age: -Math.random() * 0.35,
+        life: 2.2 + Math.random() * 1.4, r: s * (0.12 + Math.random() * 0.12)
+      });
+    }
+  }
+  function drawMist(dt) {
+    for (let i = mist.length - 1; i >= 0; i--) {
+      const m = mist[i];
+      m.age += dt;
+      if (m.age > m.life) { mist.splice(i, 1); continue; }
+      if (m.age < 0) continue;
+      const f = m.age / m.life;
+      m.y += m.vy * dt * (1 - 0.5 * f);
+      m.x += Math.sin(m.sway + m.age * 1.6) * s * 0.12 * dt;
+      const r = m.r * (1 + 3.2 * f), alpha = 0.22 * Math.sin(Math.PI * Math.min(1, f * 1.15));
+      const g = rctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, r);
+      g.addColorStop(0, rgba(P.mint5, alpha));
+      g.addColorStop(0.5, rgba(P.mint4, alpha * 0.4));
+      g.addColorStop(1, rgba(P.mint4, 0));
+      rctx.fillStyle = g;
+      rctx.beginPath(); rctx.arc(m.x, m.y, r, 0, Math.PI * 2); rctx.fill();
+    }
+  }
+
+  function drawRays() {
+    rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    rctx.clearRect(0, 0, rw, rh);
+    rctx.globalCompositeOperation = 'lighter';
+    const dtm = Math.min(0.05, Math.max(0, t - mistT)); mistT = t;
+    drawMist(dtm);
+  }
+
+  function frame(now) {
+    t += Math.min(0.05, (now - last) / 1000); last = now;
+    for (let i = pulses.length - 1; i >= 0; i--) if (t - pulses[i].t0 > 4) pulses.splice(i, 1);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  /* sound: a piano-like note for each key, into a long, washy reverb */
+  let actx = null, bus = null, soundOn = true;
+  const hz = m => 440 * 2 ** ((m - 69) / 12);
+  function audio() {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    if (!actx) {
+      actx = new AC();
+      // a 7-second reverb tail made from decaying noise, plus a soft echo feeding into it
+      const len = Math.floor(actx.sampleRate * 7), ir = actx.createBuffer(2, len, actx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+      const verb = actx.createConvolver(); verb.buffer = ir;
+      const wet = actx.createGain(); wet.gain.value = 1.1;
+      const dry = actx.createGain(); dry.gain.value = 0.55;
+      const delay = actx.createDelay(2); delay.delayTime.value = 0.36;
+      const fb = actx.createGain(); fb.gain.value = 0.45;
+      const tone = actx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 3800;
+      const master = actx.createGain(); master.gain.value = 0.8;
+      bus = actx.createGain();
+      bus.connect(dry); bus.connect(verb); bus.connect(delay);
+      delay.connect(tone); tone.connect(fb); fb.connect(delay); tone.connect(verb);
+      verb.connect(wet); dry.connect(master); wet.connect(master);
+      const limit = actx.createDynamicsCompressor();
+      limit.threshold.value = -12; limit.knee.value = 8; limit.ratio.value = 8; limit.attack.value = 0.003; limit.release.value = 0.4;
+      master.connect(limit); limit.connect(actx.destination);
+    }
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  /* a synthesized piano note: slightly stretched harmonics, a bright attack that mellows,
+     a fast first drop then a long fade, two detuned strings, and a short hammer knock */
+  let noiseBuf = null;
+  function tone(m, when, level) {
+    const f = hz(m), now = when;
+    const sustain = Math.max(2.5, 9 - (m - 48) * 0.12);      // low notes ring longer
+    const out = actx.createGain(); out.gain.value = level;
+    const bright = actx.createBiquadFilter(); bright.type = 'lowpass'; bright.Q.value = 0.4;
+    bright.frequency.setValueAtTime(Math.min(16000, f * 14), now);
+    bright.frequency.exponentialRampToValueAtTime(Math.max(600, f * 3), now + 1.4);
+    bright.connect(out); out.connect(bus);
+    for (let n = 1; n <= 9; n++) {
+      const partialHz = f * n * Math.sqrt(1 + 0.00035 * n * n);
+      if (partialHz > 15000) break;
+      const amp = Math.pow(n, -1.25) * (n === 1 ? 1 : 0.8);
+      const life = sustain / (1 + 0.45 * (n - 1));
+      [-1, 1].forEach(side => {
+        if (n > 4 && side > 0) return;                       // second string only on the lower partials
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine'; o.frequency.value = partialHz; o.detune.value = side * 1.6;
+        g.gain.setValueAtTime(0, now);
+        g.gain.linearRampToValueAtTime(amp * 0.5, now + 0.004);
+        g.gain.exponentialRampToValueAtTime(amp * 0.22, now + 0.18);
+        g.gain.exponentialRampToValueAtTime(0.0002, now + life);
+        o.connect(g); g.connect(bright); o.start(now); o.stop(now + life + 0.05);
+      });
+    }
+    if (!noiseBuf) {
+      noiseBuf = actx.createBuffer(1, Math.floor(actx.sampleRate * 0.05), actx.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    }
+    const knock = actx.createBufferSource(), kf = actx.createBiquadFilter(), kg = actx.createGain();
+    knock.buffer = noiseBuf; kf.type = 'bandpass'; kf.frequency.value = Math.min(5000, f * 5); kf.Q.value = 0.8; kg.gain.value = 0.35;
+    knock.connect(kf); kf.connect(kg); kg.connect(out); knock.start(now);
+  }
+  // each key plays just its own note, like a real piano
+  function playNote(m) {
+    if (!soundOn || !audio()) return;
+    tone(m, actx.currentTime + 0.01, 0.22);
+  }
+
+  const pageTitle = document.getElementById('page-title'), pageKicker = document.getElementById('page-kicker');
+  function press(k) {
+    pulses.push({ key: k, t0: t, str: k.black ? 0.4 : 0.5 }); playNote(k.midi);
+    if (k.menu) { openedMenu = k.menu; showPage(); if (!reduce) puffMist(k); }
+  }
+  let openedMenu = null;
+  const pageMock = document.querySelector('.page-mock');
+  function showPage() {
+    pageMock.lang = lang;
+    if (!openedMenu) return;
+    pageKicker.textContent = LANGS[lang].opened; pageTitle.textContent = LANGS[lang][openedMenu];
+  }
+  const langButtons = document.querySelectorAll('[data-lang]');
+  function setLang(next) {
+    lang = next;
+    try { localStorage.setItem('glass-keys-lang', lang); } catch {}
+    langButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    showPage();
+  }
+  langButtons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  setLang(lang);
+
+  /* hit testing on the top faces, front-most first */
+  function inside(pt, poly) {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  }
+  function keyAt(e) {
+    const r = canvas.getBoundingClientRect(), pt = [e.clientX - r.left, e.clientY - r.top];
+    const byDepth = arr => arr.slice().sort((a, b) => (b.xc + yOff(b.xc)) - (a.xc + yOff(a.xc)));
+    for (const k of [...byDepth(blackKeys), ...byDepth(whiteKeys)]) if (k.hit && k.hit.some(face => inside(pt, face))) return k;
+    return null;
+  }
+  let down = false, lastKey = null;
+  canvas.addEventListener('pointerdown', e => {
+    down = true; canvas.setPointerCapture(e.pointerId);
+    const k = keyAt(e);
+    if (k) { press(k); lastKey = k; }
+  });
+  canvas.addEventListener('pointermove', e => {
+    const k = keyAt(e); hover = e.pointerType === 'mouse' ? k : null;
+    canvas.style.cursor = k ? 'pointer' : 'default';
+    if (down && k && k !== lastKey) { press(k); lastKey = k; }
+  });
+  const up = () => { down = false; lastKey = null; };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointerleave', () => { hover = null; });
+
+  const whiteMap = "asdfghjkl;'", blackMap = 'wetyuop';
+  window.addEventListener('keydown', e => {
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    const key = e.key.toLowerCase();
+    let k = null;
+    if (whiteMap.includes(key)) k = whiteKeys[whiteMap.indexOf(key)];
+    else if (blackMap.includes(key)) k = blackKeys[blackMap.indexOf(key)];
+    if (k) { e.preventDefault(); press(k); }
+  });
+
+  const soundBtn = document.getElementById('sound');
+  soundBtn.addEventListener('click', () => { soundOn = !soundOn; soundBtn.setAttribute('aria-pressed', String(soundOn)); soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off'; });
+  document.getElementById('ripple').addEventListener('click', () => { pulses.push({ x: -1, t0: t, str: 0.75 }); });
+  document.getElementById('wave').addEventListener('input', e => { waveAmp = parseFloat(e.target.value); });
+  const driftEl = document.getElementById('drift');
+  driftEl.value = drift; driftEl.addEventListener('input', e => { drift = parseFloat(e.target.value); });
+
+  const refit = () => { fit(); fitRays(); };
+  const ro = new ResizeObserver(refit); ro.observe(canvas); ro.observe(stageEl);
+  refit();
+  requestAnimationFrame(frame);
+})();
+</script>

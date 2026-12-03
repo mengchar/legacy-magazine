@@ -4,8 +4,37 @@
     {
       "name": "site",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["./node_modules/astro/bin/astro.mjs", "dev", "--port", "4321"],
+      "runtimeArgs": [
+        "./node_modules/astro/bin/astro.mjs",
+        "dev",
+        "--port",
+        "4321"
+      ],
       "port": 4321
+    },
+    {
+      "name": "moodboard",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4399",
+        "--directory",
+        "docs/moodboard"
+      ],
+      "port": 4399
+    },
+    {
+      "name": "glass-keys",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4400",
+        "--directory",
+        "docs/prototype-glass-keys"
+      ],
+      "port": 4400
     }
   ]
 }
