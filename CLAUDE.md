@@ -4,6 +4,7 @@
 
 Legacy Magazine: a personal magazine (features, interviews, photo stories, video) in English, Simplified Chinese and Brazilian Portuguese. Two apps: `web/` (Astro website) and `studio/` (standalone Sanity Studio, project pns2r1fr, dataset production). See README.md for structure and docs/decisions/ for why things are the way they are.
 
+- Read `docs/session-log.md` at the start of a session and add an entry at the end: work happens on several devices and this is the only shared context.
 - Run npm scripts from inside `web/` or `studio/`, not `npx astro`, `npx sanity` or `astro`: the path contains `&`, which breaks npm's Windows shims. The scripts call each tool through Node.
 - Before calling a change done: `npm run check` and `npm run build` in `web/`; `npm run typecheck` and `npm run sanity -- schema validate` in `studio/` if the Studio changed.
 - Use the sanity-best-practices skill (`.agents/skills/sanity-best-practices`) for schema, GROQ, Portable Text and localization work.

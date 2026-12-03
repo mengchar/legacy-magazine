@@ -1,0 +1,46 @@
+# Session log
+
+Work happens on more than one device, and a Claude session on one can't see the others. This file carries the context. Read it at the start of a session; add an entry at the end, newest first, and commit and push it with the work.
+
+Keep entries short: what was done, what's unfinished or uncommitted, what comes next. The fuller record (client brief, decision log, session notes) is the Legacy Magazine page in Notion.
+
+## Current state
+
+Update this section whenever it changes.
+
+- Main work happens on one main device. Other machines only pull, or push small things. Label entries "main device" or "second Mac".
+- Launch target: Friday 2026-12-04, with no articles (site plus her editor, empty-state homepage).
+- Stack: `web/` (Astro on Cloudflare Workers) and `studio/` (Sanity, project `pns2r1fr`, dataset `production`). Code on GitHub (`mengchar/legacy-magazine`).
+- Domain: legacynarrative.me, registered with her at Namecheap, DNS on Cloudflare since 2026-11-27. The old GitHub Pages site still serves from it until launch.
+- Branches: `main` holds the site. `docs/moodboard` holds the design exploration (mood boards and prototypes, see 2026-12-02); not merged.
+- Waiting on Charles: Sanity login and Editor token, Turnstile widget, connecting the repo to Workers.
+- Waiting on her: homepage choice (glass grid or tabletop games), what the homepage shows with no articles, contact form or email, how much sound, handwritten labels per language. Questions are in the Notion brief under "Still open".
+- Next: deploy the Sanity schema and Studio, send one real comment end to end, show her the prototypes on `docs/moodboard`, then build the chosen homepage and the piano menu.
+
+## Entries
+
+### 2026-12-02 · second Mac
+
+- Pulled the Nov 24 work (`web/` + `studio/` split, comments on Workers) onto `main`.
+- Found work from a Nov 26–29 session on the second Mac: branch `docs/moodboard` with the "Light Through Glass" mood board (private artifact https://claude.ai/artifact/T7YuDpVo4ncXr2mCvdN5oK). Committed and pushed its leftovers to the same branch: `docs/moodboard-games/` (mood board for the tabletop-games homepage), `docs/prototype-frosted-cards/` (frosted glass homepage grid), `docs/prototype-glass-keys/` (glass piano-key side menu), and preview entries in `.claude/launch.json` for the mood board and glass keys (on that branch only).
+- Not in git, on the second Mac only: `legacy-magazine/`, a leftover `sanity init` project that duplicates `studio/`. Safe to delete.
+- Unfinished: decide whether `docs/moodboard` gets merged into `main` or stays a design branch.
+
+### 2026-11-27 · second Mac
+
+- legacynarrative.me now uses Cloudflare nameservers (`lina`, `glen`.ns.cloudflare.com). Registration stays with her at Namecheap; transfer to her own Cloudflare account at handoff, if at all. The old GitHub Pages site still loads through Cloudflare's proxy.
+- No Email Routing: she uses no @legacynarrative.me address. The old Namecheap `MX` and SPF `TXT` records are still in Cloudflare DNS (checked 2026-12-02): harmless, delete them when convenient.
+- Next for the domain: on launch day, attach it to the Worker as a custom domain.
+
+### 2026-11-25 · second Mac
+
+- Started this log.
+- Read her design doc ("legacy website design", Google Doc shared with her). Direction: a glass wall lit from behind. Glass-block homepage grid that clears on hover, mint/teal palette, a vertical piano-keyboard menu with handwritten labels that plays notes. Pages: articles, photos, videos/interviews, about, contact. References, sampled colors, build notes and open questions are in the Notion brief under "References and ideas" and "Still open".
+- This replaces the planned feed homepage (decision 0005): wait for her answers before building it.
+
+### 2026-11-24 · main device
+
+Before this log existed; the Notion session notes have the detail.
+
+- Scaffolded the site, then split it into `web/` and `studio/`, connected Sanity, and built comments (Sanity drafts approved in the Studio, Turnstile, Cloudflare Workers endpoint).
+- Decisions 0001–0009 cover the stack, languages, hosting, comments and video.
