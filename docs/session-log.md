@@ -23,13 +23,13 @@ Update this section whenever it changes.
 
 - Pulled the Nov 24 work (`web/` + `studio/` split, comments on Workers) onto `main`.
 - Found work from a Nov 26–29 session on the second Mac: branch `docs/moodboard` with the "Light Through Glass" mood board (private artifact https://claude.ai/artifact/T7YuDpVo4ncXr2mCvdN5oK). Committed and pushed its leftovers to the same branch: `docs/moodboard-games/` (mood board for the tabletop-games homepage), `docs/prototype-frosted-cards/` (frosted glass homepage grid), `docs/prototype-glass-keys/` (glass piano-key side menu), and preview entries in `.claude/launch.json` for the mood board and glass keys (on that branch only).
-- Not in git, on the second Mac only: `legacy-magazine/`, a leftover `sanity init` project that duplicates `studio/`. Safe to delete.
+- Moved `legacy-magazine/` (a leftover, empty `sanity init` project that duplicated `studio/`, never in git) to the Trash on the second Mac.
 - Unfinished: decide whether `docs/moodboard` gets merged into `main` or stays a design branch.
 
 ### 2026-11-27 · second Mac
 
 - legacynarrative.me now uses Cloudflare nameservers (`lina`, `glen`.ns.cloudflare.com). Registration stays with her at Namecheap; transfer to her own Cloudflare account at handoff, if at all. The old GitHub Pages site still loads through Cloudflare's proxy.
-- No Email Routing: she uses no @legacynarrative.me address. The old Namecheap `MX` and SPF `TXT` records are still in Cloudflare DNS (checked 2026-12-02): harmless, delete them when convenient.
+- No Email Routing: she uses no @legacynarrative.me address. The old Namecheap `MX` and SPF `TXT` records were deleted in Cloudflare on 2026-12-02; DNS now holds only the GitHub Pages `A` records and `www` CNAME for the old site.
 - Next for the domain: on launch day, attach it to the Worker as a custom domain.
 
 ### 2026-11-25 · second Mac
