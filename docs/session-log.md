@@ -19,6 +19,15 @@ Update this section whenever it changes.
 
 ## Entries
 
+### 2026-12-02 · main device
+
+- Pulled `main` (session log, CLAUDE.md rule) and reviewed `docs/moodboard` without merging it.
+- `docs/moodboard` branches from the first commit (`cf8c1be`), before the `web/` + `studio/` split. A trial merge into `main` conflicts only in `.claude/launch.json`: the branch's "site" entry points at the old root layout, while the two new preview entries (moodboard, glass-keys) are fine. They use `python3`, which may not exist on Windows.
+- The prototypes work: in frosted cards, hover clears one block; glass keys has no console errors, handles reduced motion and has a sound toggle (on by default).
+- For the real build, the glass-keys menu is a single `<canvas>`. Screen readers hear one label, and Tab can't reach each page. It needs real links underneath, with the canvas as decoration.
+- About 21 MB of images. Mood board credits link to Wikimedia Commons; `her-*.jpg` in the games board look like her own photos. Check the repo's visibility before merging anything with her photos.
+- Decision 0005 (feed homepage) is out of date now that the homepage direction changed; it needs a new decision record once she chooses.
+
 ### 2026-12-02 · second Mac
 
 - Pulled the Nov 24 work (`web/` + `studio/` split, comments on Workers) onto `main`.
