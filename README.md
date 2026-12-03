@@ -125,10 +125,12 @@ Set secrets with `npm run wrangler -- secret put <NAME>` or in the Cloudflare da
 
 ## Before launch
 
-- [ ] Set `site` in `web/astro.config.mjs` to the real domain (canonical and hreflang URLs use it)
-- [ ] Deploy the Studio (`npm run deploy` in `studio/`) and invite her to the Sanity project
+- [x] Set `site` in `web/astro.config.mjs` to the real domain (legacynarrative.me)
+- [x] Deploy the Studio: https://legacynarrative.sanity.studio
+- [x] Invite her to the Sanity project (she's an Administrator)
 - [ ] Connect the repo to Cloudflare Workers (root `web/`, build `npm run build`, deploy `npx wrangler deploy`)
-- [ ] Create the Turnstile widget and the Sanity write token; set the three settings above
+- [x] Create the Sanity write token (Editor)
+- [ ] Create the Turnstile widget; set the three settings above on Cloudflare
 - [ ] Add a Sanity webhook that rebuilds the site when articles or comments are published
 - [ ] Replace placeholder tokens and fonts in `web/src/styles/tokens.css`
 - [ ] Point the domain at the host; keep the old site live until then

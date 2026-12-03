@@ -13,11 +13,19 @@ Update this section whenever it changes.
 - Stack: `web/` (Astro on Cloudflare Workers) and `studio/` (Sanity, project `pns2r1fr`, dataset `production`). Code on GitHub (`mengchar/legacy-magazine`).
 - Domain: legacynarrative.me, registered with her at Namecheap, DNS on Cloudflare since 2026-11-27. The old GitHub Pages site still serves from it until launch.
 - Branches: `main` holds the site. `docs/moodboard` holds the design exploration (mood boards and prototypes, see 2026-12-02); not merged.
-- Waiting on Charles: Sanity login and Editor token, Turnstile widget, connecting the repo to Workers.
+- Studio: live at https://legacynarrative.sanity.studio (schema deployed 2026-12-02).
+- Sanity: she's an Administrator on the project; the Editor token for comments exists (kept by Charles, not in the repo).
+- Waiting on Charles: Turnstile widget, connecting the repo to Workers, putting the token in Cloudflare's secrets.
 - Waiting on her: homepage choice (glass grid or tabletop games), what the homepage shows with no articles, contact form or email, how much sound, handwritten labels per language. Questions are in the Notion brief under "Still open".
-- Next: deploy the Sanity schema and Studio, send one real comment end to end, show her the prototypes on `docs/moodboard`, then build the chosen homepage and the piano menu.
+- Next: send one real comment end to end, show her the prototypes on `docs/moodboard`, then build the chosen homepage and the piano menu.
 
 ## Entries
+
+### 2026-12-02 · main device (later)
+
+- Set `site` in `web/astro.config.mjs` to https://legacynarrative.me; canonical and hreflang links now use it.
+- Deployed the Sanity schema and the Studio to https://legacynarrative.sanity.studio (`studioHost` and `appId` saved in `studio/sanity.cli.ts`). The Sanity login on this machine was already done.
+- Charles added her to the Sanity project as an Administrator and created the Editor API token for comments.
 
 ### 2026-12-02 · main device
 

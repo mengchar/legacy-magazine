@@ -5,8 +5,8 @@ import { defaultLocale, localeCodes } from './src/i18n/locales.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-  // Set to the real domain before launch: canonical and hreflang URLs use it.
-  // site: 'https://example.com',
+  // The real domain: canonical and hreflang URLs are built from it.
+  site: 'https://legacynarrative.me',
 
   // Every page is still built ahead of time (static). The adapter only runs
   // the few routes marked `prerender = false`: today, the comment form's
