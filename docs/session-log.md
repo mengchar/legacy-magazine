@@ -27,6 +27,12 @@ Update this section whenever it changes.
 
 - Launch moved one week, from Friday 2026-12-04 to Friday 2026-12-11. Updated here, in Notion (project dates, brief) and in Claude's notes.
 - Copied the four design folders from `docs/moodboard` into `main` under `docs/`, so they show on every device. The branch's outdated `launch.json` was left out; the site build ignores `docs/`. The piano-key menu prototype is `docs/prototype-glass-keys/index.html`.
+- Glass keys now has two versions to compare: `index.html` (A, the original angled wave, unchanged) and `top-down.html` (B: seen from straight above, wave 0, drift 0.03 instead of 0.14, a 2 s reverb at low level instead of the 7 s wash). In B a pressed key shows depth by shrinking slightly, and black keys cast a soft shadow. Not committed yet.
+- Both glass-keys versions now share a much softer grand-piano voice: rounded attack, few overtones, a warm filter, three detuned strings, a near-silent hammer, about two-thirds the old volume. Each version keeps its own reverb (A long, B short).
+- B's handwritten labels (same fonts as A in code) are now sized from A's scale, so they come out the same size and weight instead of about twice as large.
+- B's labels now have A's 30° slant. In both versions the label fallback fonts are joined-up scripts first (Segoe Script, Snell Roundhand, Brush Script MT), so labels read as script even when the web font can't load (as in the offline preview).
+- Label web font for English and Portuguese switched from Nothing You Could Do (print handwriting) to Dancing Script 400, its lightest weight (joined-up script) in both versions, at Charles's request. Chinese stays Long Cang. Not yet seen with the real font loaded.
+- Published both versions as one private Claude artifact, "Glass Keys prototypes" (https://claude.ai/artifact/WYECJxtuRZDDFwt7FVgprT), with A and B linking to each other. Charles shares it from claude.ai. If the local files change, republish (slug ef3535af-d74e-437c-8bd0-f51e0149fc68).
 
 ### 2026-12-02 · main device (evening)
 

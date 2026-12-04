@@ -1,10 +1,11 @@
+<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Glass Wave Keys</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600&family=Schibsted+Grotesk:wght@400;500&family=Nothing+You+Could+Do&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600&family=Schibsted+Grotesk:wght@400;500&family=Dancing+Script:wght@400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&text=%E9%A6%96%E9%A1%B5%E6%96%87%E7%AB%A0%E7%85%A7%E7%89%87%E8%A7%86%E9%A2%91%E8%81%94%E7%B3%BB%E5%85%B3%E4%BA%8E&display=swap">
 <style>
 /* Layout: one dark stage where glass glows best; a short header above and a control strip below. Single dark look on purpose. */
@@ -56,6 +57,7 @@ kbd { font-family: inherit; font-size: .85em; border: 1px solid var(--line); bor
 
 <main class="wrap">
   <div class="label">Legacy Magazine · prototype</div>
+  <div class="label">Version A: angled wave · <a href="top-down.html" style="color: inherit">compare with version B (top-down)</a></div>
   <h1>Glass Wave Keys</h1>
   <p class="intro">A keyboard of soft glass keys running down the left edge like a sidebar menu, bent into a wave and seen from above at an angle. Press a key and it sinks and glows, while its own piano note rings out into a long reverb. Six black keys carry handwritten menu labels, laid out like her sketch: Home, Articles, Photos and Videos, a gap, then Contact and About. Pressing one opens that page beside the keys. Press a label and a mist drifts up from its letters. Switch the menu between English, Chinese and Portuguese below the keys. The colors come from her mint wall and blue glass photos.</p>
   <div class="stage">
@@ -117,11 +119,11 @@ kbd { font-family: inherit; font-size: .85em; border: 1px solid var(--line); bor
   /* the site's three languages; the handwriting font changes with the language */
   const LANGS = {
     en: { home: 'Home', articles: 'Articles', photos: 'Photos', videos: 'Videos', contact: 'Contact', about: 'About', opened: 'You opened',
-          font: '"Nothing You Could Do", "Bradley Hand", "Segoe Print", cursive', size: 32 },
+          font: '"Dancing Script", "Segoe Script", "Snell Roundhand", "Brush Script MT", "Bradley Hand", cursive', size: 32 },
     'zh-Hans': { home: '首页', articles: '文章', photos: '照片', videos: '视频', contact: '联系', about: '关于', opened: '你打开了',
           font: '"Long Cang", "Kaiti SC", "STKaiti", cursive', size: 30 },
     'pt-BR': { home: 'Início', articles: 'Artigos', photos: 'Fotos', videos: 'Vídeos', contact: 'Contato', about: 'Sobre', opened: 'Você abriu',
-          font: '"Nothing You Could Do", "Bradley Hand", "Segoe Print", cursive', size: 32 }
+          font: '"Dancing Script", "Segoe Script", "Snell Roundhand", "Brush Script MT", "Bradley Hand", cursive', size: 32 }
   };
   let lang = 'en';
   try { const saved = localStorage.getItem('glass-keys-lang'); if (LANGS[saved]) lang = saved; } catch {}
@@ -383,45 +385,47 @@ kbd { font-family: inherit; font-size: .85em; border: 1px solid var(--line); bor
     if (actx.state === 'suspended') actx.resume();
     return actx;
   }
-  /* a synthesized piano note: slightly stretched harmonics, a bright attack that mellows,
-     a fast first drop then a long fade, two detuned strings, and a short hammer knock */
+  /* a soft grand piano note, played gently (pianissimo): the felt hammer gives a rounded
+     attack with few bright overtones; a warm filter closes further as the note rings; three
+     slightly detuned strings beat slowly on the lower partials; a quick first drop is followed
+     by a long, quiet fade; and there is only a whisper of hammer noise */
   let noiseBuf = null;
   function tone(m, when, level) {
     const f = hz(m), now = when;
-    const sustain = Math.max(2.5, 9 - (m - 48) * 0.12);      // low notes ring longer
+    const sustain = Math.max(3, 10 - (m - 48) * 0.14);       // low notes ring longer
     const out = actx.createGain(); out.gain.value = level;
-    const bright = actx.createBiquadFilter(); bright.type = 'lowpass'; bright.Q.value = 0.4;
-    bright.frequency.setValueAtTime(Math.min(16000, f * 14), now);
-    bright.frequency.exponentialRampToValueAtTime(Math.max(600, f * 3), now + 1.4);
-    bright.connect(out); out.connect(bus);
-    for (let n = 1; n <= 9; n++) {
-      const partialHz = f * n * Math.sqrt(1 + 0.00035 * n * n);
-      if (partialHz > 15000) break;
-      const amp = Math.pow(n, -1.25) * (n === 1 ? 1 : 0.8);
-      const life = sustain / (1 + 0.45 * (n - 1));
-      [-1, 1].forEach(side => {
-        if (n > 4 && side > 0) return;                       // second string only on the lower partials
-        const o = actx.createOscillator(), g = actx.createGain();
-        o.type = 'sine'; o.frequency.value = partialHz; o.detune.value = side * 1.6;
+    const warm = actx.createBiquadFilter(); warm.type = 'lowpass'; warm.Q.value = 0.2;
+    warm.frequency.setValueAtTime(Math.min(5000, f * 4.5), now);
+    warm.frequency.exponentialRampToValueAtTime(Math.max(350, f * 1.6), now + 2.2);
+    warm.connect(out); out.connect(bus);
+    for (let n = 1; n <= 7; n++) {
+      const partialHz = f * n * Math.sqrt(1 + 0.0002 * n * n);   // a grand's slight stretch
+      if (partialHz > 9000) break;
+      const amp = Math.pow(n, -1.9) * (n === 2 ? 1.15 : 1);      // overtones fall away fast when played softly
+      const life = sustain / (1 + 0.7 * (n - 1));
+      const strings = n <= 3 ? [-1.1, 0, 1.3] : [0];             // three strings per note, in cents
+      strings.forEach(cents => {
+        const o = actx.createOscillator(), g = actx.createGain(), a = amp * 0.5 / Math.sqrt(strings.length);
+        o.type = 'sine'; o.frequency.value = partialHz; o.detune.value = cents;
         g.gain.setValueAtTime(0, now);
-        g.gain.linearRampToValueAtTime(amp * 0.5, now + 0.004);
-        g.gain.exponentialRampToValueAtTime(amp * 0.22, now + 0.18);
-        g.gain.exponentialRampToValueAtTime(0.0002, now + life);
-        o.connect(g); g.connect(bright); o.start(now); o.stop(now + life + 0.05);
+        g.gain.linearRampToValueAtTime(a, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(a * 0.35, now + 0.35);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + life);
+        o.connect(g); g.connect(warm); o.start(now); o.stop(now + life + 0.05);
       });
     }
     if (!noiseBuf) {
-      noiseBuf = actx.createBuffer(1, Math.floor(actx.sampleRate * 0.05), actx.sampleRate);
-      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+      noiseBuf = actx.createBuffer(1, Math.floor(actx.sampleRate * 0.04), actx.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4);
     }
     const knock = actx.createBufferSource(), kf = actx.createBiquadFilter(), kg = actx.createGain();
-    knock.buffer = noiseBuf; kf.type = 'bandpass'; kf.frequency.value = Math.min(5000, f * 5); kf.Q.value = 0.8; kg.gain.value = 0.35;
+    knock.buffer = noiseBuf; kf.type = 'bandpass'; kf.frequency.value = Math.min(2500, f * 3); kf.Q.value = 0.7; kg.gain.value = 0.06;
     knock.connect(kf); kf.connect(kg); kg.connect(out); knock.start(now);
   }
-  // each key plays just its own note, like a real piano
+  // each key plays just its own note, softly, like a real piano
   function playNote(m) {
     if (!soundOn || !audio()) return;
-    tone(m, actx.currentTime + 0.01, 0.22);
+    tone(m, actx.currentTime + 0.01, 0.14);
   }
 
   const pageTitle = document.getElementById('page-title'), pageKicker = document.getElementById('page-kicker');
