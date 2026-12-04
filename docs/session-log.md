@@ -9,10 +9,11 @@ Keep entries short: what was done, what's unfinished or uncommitted, what comes 
 Update this section whenever it changes.
 
 - Main work happens on one main device. Other machines only pull, or push small things. Label entries "main device" or "second Mac".
-- Launch target: Friday 2026-12-04, with no articles (site plus her editor, empty-state homepage).
+- Launch target: Friday 2026-12-11 (moved on 2026-12-04 from Friday 2026-12-04), with no articles (site plus her editor).
 - Stack: `web/` (Astro on Cloudflare Workers) and `studio/` (Sanity, project `pns2r1fr`, dataset `production`). Code on GitHub (`mengchar/legacy-magazine`).
 - Domain: legacynarrative.me, registered with her at Namecheap, DNS on Cloudflare since 2026-11-27. The old GitHub Pages site still serves from it until launch.
-- Branches: `main` holds the site. `docs/moodboard` holds the design exploration (mood boards and prototypes, see 2026-12-02); not merged.
+- Branches: `main` holds the site and, since 2026-12-04, a copy of the design work in `docs/` (`moodboard/`, `moodboard-games/`, `prototype-frosted-cards/`, `prototype-glass-keys/`). `docs/moodboard` is where that work started; it isn't merged and predates `web/` + `studio/`.
+- The GitHub repo is public, so the design files (including her photos, `her-*.jpg`) are visible to anyone; Charles chose to leave it that way (2026-12-04).
 - Studio: live at https://legacynarrative.sanity.studio (schema deployed 2026-12-02).
 - Sanity: she's an Administrator on the project; the Editor token for comments exists (kept by Charles, not in the repo).
 - Hosting: the repo is connected to Cloudflare Workers Builds. The Worker `legacy-narrative` builds from `main` and is live at https://legacy-narrative.mengchar.workers.dev (first build 2026-12-02).
@@ -21,6 +22,11 @@ Update this section whenever it changes.
 - Next: send one real comment end to end, show her the prototypes on `docs/moodboard`, then build the chosen homepage and the piano menu.
 
 ## Entries
+
+### 2026-12-04 · main device
+
+- Launch moved one week, from Friday 2026-12-04 to Friday 2026-12-11. Updated here, in Notion (project dates, brief) and in Claude's notes.
+- Copied the four design folders from `docs/moodboard` into `main` under `docs/`, so they show on every device. The branch's outdated `launch.json` was left out; the site build ignores `docs/`. The piano-key menu prototype is `docs/prototype-glass-keys/index.html`.
 
 ### 2026-12-02 · main device (evening)
 

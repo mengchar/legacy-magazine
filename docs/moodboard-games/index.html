@@ -1,0 +1,425 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cards, Dominoes and Mahjong</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&text=%E6%98%A5%E5%A4%8F%E7%A7%8B%E5%86%AC%E6%A2%85%E8%98%AD%E8%8F%8A%E7%AB%B9%E4%B8%AD%E7%99%BC&display=swap">
+<style>
+/* Layout: a card table. Neutral page, and every photo group laid on green felt, each photo set like a tile with a bone-colored edge underneath. */
+:root {
+  --ground: #f4f4f2;       /* page ground, same as the glass board */
+  --panel: #fffdf8;        /* tile face */
+  --edge: #d9cfb8;         /* tile thickness under each photo */
+  --felt: #2e6146;         /* table felt behind the photo groups */
+  --line: #dcdcd8;         /* rules */
+  --text: #1b1b1a;
+  --muted: #62625e;
+  --label: #454542;
+  --pip: #1d1b19;          /* domino pips, card spades */
+  --red: #b8232f;          /* card hearts, mahjong red */
+  --green: #1d6b45;        /* mahjong green */
+  --blue: #23468f;         /* mahjong blue */
+  --font-display: "Familjen Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-han: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ground: #141414; --panel: #1f1e1b; --edge: #3a352b; --felt: #183528; --line: #2e2e2c; --text: #ececea; --muted: #a2a29d; --label: #c4c4bf; --pip: #ece6d6; --red: #e0606a; --green: #5fb88a; --blue: #8aa6e6; color-scheme: dark; } }
+:root[data-theme="dark"] { --ground: #141414; --panel: #1f1e1b; --edge: #3a352b; --felt: #183528; --line: #2e2e2c; --text: #ececea; --muted: #a2a29d; --label: #c4c4bf; --pip: #ece6d6; --red: #e0606a; --green: #5fb88a; --blue: #8aa6e6; color-scheme: dark; }
+body { background: var(--ground); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--muted); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1180px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+header.hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem); padding-bottom: 3rem; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 13px; letter-spacing: .01em; color: var(--label); }
+.hero .eyebrow { margin-bottom: 1.4rem; }
+h1 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.035em; font-size: clamp(2.6rem, 7.5vw, 5.2rem); line-height: 1; margin: 0 0 .7rem; text-wrap: balance; }
+.lede { max-width: 62ch; font-size: 1.12rem; margin: 0; }
+.lede + .lede { margin-top: .8rem; color: var(--muted); font-size: 1rem; }
+
+section { padding-block: 3.5rem 1rem; }
+.sec-head { display: grid; gap: .4rem; max-width: 70ch; margin-bottom: 1.8rem; }
+h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.025em; font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+.sec-head p { margin: 0; color: var(--muted); }
+
+/* palette */
+.chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.chip { display: grid; grid-template-rows: 88px auto; background: var(--panel); border-radius: 8px; overflow: hidden; border: 1px solid var(--line); border-bottom: 4px solid var(--edge); min-width: 0; }
+.chip i { display: block; }
+.chip span { padding: 8px 10px 10px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; display: grid; gap: 1px; }
+.chip b { font-weight: 600; color: var(--text); font-size: 13px; }
+.palette-note { margin: 14px 0 0; max-width: 70ch; color: var(--muted); }
+@media (max-width: 620px) { .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* the table: felt with tiles on it */
+.table { columns: 3 300px; column-gap: 14px; background: var(--felt); padding: 14px; border-radius: 10px; }
+figure { break-inside: avoid; margin: 0 0 16px; background: var(--panel); border-radius: 8px; overflow: hidden; border-bottom: 5px solid var(--edge); }
+figure:last-child { margin-bottom: 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 14px 16px 16px; display: grid; gap: 6px; }
+figcaption h3 { margin: 0; font-family: var(--font-display); letter-spacing: -.015em; font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+figcaption .where { font-size: 13px; color: var(--label); }
+figcaption p { margin: 0; font-size: .95rem; }
+figcaption .build { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+figcaption .build span { display: block; font-size: 12px; color: var(--label); margin-bottom: 2px; }
+figcaption .credit { font-size: 12px; color: var(--muted); line-height: 1.45; }
+figcaption .credit a { color: var(--muted); }
+@media (max-width: 520px) { .table { padding: 10px; column-gap: 10px; } figure { margin-bottom: 12px; } }
+
+/* try-it strip: pieces that flip */
+.try { background: var(--felt); border-radius: 10px; padding: 28px 18px; display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; align-items: center; }
+.piece { all: unset; cursor: pointer; perspective: 800px; display: block; }
+.piece .inner { position: relative; display: block; transition: transform .55s cubic-bezier(.3,.7,.3,1); transform-style: preserve-3d; }
+.piece[aria-pressed="true"] .inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--panel); border-radius: 8px; border-bottom: 5px solid var(--edge); box-shadow: 0 6px 14px rgb(0 0 0 / .28); display: grid; place-items: center; box-sizing: border-box; }
+.face.back { transform: rotateY(180deg); padding: 12px; text-align: center; align-content: center; gap: 6px; }
+.face.back small { font-size: 11px; color: var(--label); letter-spacing: .02em; }
+.face.back strong { font-family: var(--font-display); font-weight: 600; font-size: 15px; line-height: 1.2; color: var(--text); letter-spacing: -.01em; }
+.piece:hover .face { box-shadow: 0 10px 20px rgb(0 0 0 / .34); }
+.domino .inner { width: 84px; height: 164px; }
+.domino .front { grid-template-rows: 1fr 1fr; place-items: stretch; padding: 8px; }
+.half { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center; }
+.half + .half { border-top: 2px solid var(--pip); }
+.half i { width: 13px; height: 13px; border-radius: 50%; background: var(--pip); }
+.half i.r { background: var(--red); }
+.tile .inner { width: 104px; height: 138px; }
+.tile .front { font-family: var(--font-han); font-size: 64px; line-height: 1; color: var(--green); }
+.tile .front sup { position: absolute; inset-block-start: 10px; inset-inline-start: 12px; font-family: var(--font-body); font-size: 15px; font-weight: 600; color: var(--red); }
+.card .inner { width: 112px; height: 160px; }
+.card .front { font-size: 54px; color: var(--red); }
+.card .front.black { color: var(--pip); }
+.card .idx { position: absolute; inset-block-start: 8px; inset-inline-start: 10px; font-size: 17px; font-weight: 600; line-height: 1; text-align: center; }
+.try-note { margin: 12px 0 0; color: var(--muted); font-size: .92rem; max-width: 70ch; }
+@media (prefers-reduced-motion: reduce) { .piece .inner { transition: none; } }
+
+/* her own references */
+.refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; background: var(--felt); padding: 14px; border-radius: 10px; }
+.refs img { width: 100%; height: 190px; object-fit: cover; border-radius: 6px; display: block; border-bottom: 4px solid var(--edge); background: var(--panel); }
+
+footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-block: 2rem 3rem; color: var(--muted); font-size: .9rem; }
+footer p { max-width: 70ch; margin: 0 0 .5rem; }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Cards, Dominoes and Mahjong</h1>
+    <div class="eyebrow">Legacy Magazine · mood board · homepage idea 2</div>
+    <p class="lede">Real game pieces for the tabletop homepage: tiles and cards that cover the screen, flip when you touch them, and open up into a single piece whose pips and symbols you can click.</p>
+    <p class="lede">Photos come from museums, collectors and players on Wikimedia Commons, plus the references from your design doc. Sources are under each one. This board is for planning only. The site itself would use your own photos of your own pieces, as the doc says.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="s-try">
+    <div class="sec-head">
+      <h2 id="s-try">Turn a piece over</h2>
+      <div class="eyebrow">A quick sketch of the interaction</div>
+      <p>Click a piece. Its back shows where it would lead. These are drawn in code, not photographed, and the titles are made-up examples.</p>
+    </div>
+    <div class="try">
+      <button class="piece domino" type="button" id="p-domino" aria-pressed="false" aria-label="Domino, five and three. Example: Articles">
+        <span class="inner">
+          <span class="face front">
+            <span class="half"><i></i><i style="visibility:hidden"></i><i></i><i style="visibility:hidden"></i><i class="r"></i><i style="visibility:hidden"></i><i></i><i style="visibility:hidden"></i><i></i></span>
+            <span class="half"><i></i><i style="visibility:hidden"></i><i style="visibility:hidden"></i><i style="visibility:hidden"></i><i></i><i style="visibility:hidden"></i><i style="visibility:hidden"></i><i style="visibility:hidden"></i><i></i></span>
+          </span>
+          <span class="face back"><small>Example</small><strong>Articles</strong></span>
+        </span>
+      </button>
+      <button class="piece tile" type="button" id="p-tile" aria-pressed="false" aria-label="Mahjong flower tile, plum. Example: Photos">
+        <span class="inner">
+          <span class="face front"><sup>1</sup>梅</span>
+          <span class="face back"><small>Example</small><strong>Photos</strong></span>
+        </span>
+      </button>
+      <button class="piece card" type="button" id="p-card" aria-pressed="false" aria-label="Ace of hearts. Example: Interviews">
+        <span class="inner">
+          <span class="face front"><span class="idx">A<br>♥</span>♥</span>
+          <span class="face back"><small>Example</small><strong>Interviews</strong></span>
+        </span>
+      </button>
+      <button class="piece tile" type="button" id="p-tile2" aria-pressed="false" aria-label="Mahjong flower tile, bamboo. Example: About">
+        <span class="inner">
+          <span class="face front"><sup>4</sup>竹</span>
+          <span class="face back"><small>Example</small><strong>About</strong></span>
+        </span>
+      </button>
+      <button class="piece card" type="button" id="p-card2" aria-pressed="false" aria-label="Ace of spades. Example: Contact">
+        <span class="inner">
+          <span class="face front black"><span class="idx">A<br>♠</span>♠</span>
+          <span class="face back"><small>Example</small><strong>Contact</strong></span>
+        </span>
+      </button>
+    </div>
+    <p class="try-note">The doc asks whether this is friendly enough for older readers. Pieces that flip are a game first and a menu second, so each one should also say plainly where it goes, as the backs do here. The piano menu or a plain list stays available as well.</p>
+  </section>
+
+  <section aria-labelledby="s-color">
+    <div class="sec-head">
+      <h2 id="s-color">Colors from the pieces</h2>
+      <div class="eyebrow">Picked by eye from the photos below</div>
+      <p>All three games share the same few colors: an ivory face, black pips, and the red, green and blue of mahjong paint and card suits.</p>
+    </div>
+    <div class="chips">
+      <div class="chip"><i style="background:#f3ecdc"></i><span><b>Tile ivory</b>#f3ecdc</span></div>
+      <div class="chip"><i style="background:#d9a64e"></i><span><b>Old bone</b>#d9a64e</span></div>
+      <div class="chip"><i style="background:#1d1b19"></i><span><b>Pip black</b>#1d1b19</span></div>
+      <div class="chip"><i style="background:#b8232f"></i><span><b>Heart red</b>#b8232f</span></div>
+      <div class="chip"><i style="background:#1d6b45"></i><span><b>Mahjong green</b>#1d6b45</span></div>
+      <div class="chip"><i style="background:#23468f"></i><span><b>Mahjong blue</b>#23468f</span></div>
+      <div class="chip"><i style="background:#2e6146"></i><span><b>Table felt</b>#2e6146</span></div>
+      <div class="chip"><i style="background:#6b3f24"></i><span><b>Wood table</b>#6b3f24</span></div>
+    </div>
+    <p class="palette-note">These are close to the glass board's mint and teal at the green end, so the two ideas could share one palette if she wants to mix them.</p>
+  </section>
+
+  <section aria-labelledby="s-dom">
+    <div class="sec-head">
+      <h2 id="s-dom">Dominoes</h2>
+      <div class="eyebrow">Pips you can count and click</div>
+      <p>A domino is already two buttons: each half has its own number. On a full-screen domino, each pip could be a link.</p>
+    </div>
+    <div class="table">
+      <figure>
+        <img src="img/domino-scatter.jpg" width="1280" height="853" alt="Ivory dominoes with black pips scattered loosely on a gray table, some overlapping" loading="lazy">
+        <figcaption>
+          <h3>A shuffled pile</h3>
+          <div class="where">Double-six set, studio photo</div>
+          <p>The start of every game: face up, overlapping, at every angle. A homepage that opens like this feels like sitting down at the table.</p>
+          <p class="build"><span>On screen</span>Pieces drop onto the page at slight random angles, with soft shadows under each one.</p>
+          <div class="credit">Photo: Dietmar Rabich · <a href="https://commons.wikimedia.org/wiki/File:Domino_--_2021_--_6766.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/domino-tiengow.jpg" width="1280" height="960" alt="A tin box full of black Chinese dominoes with white and red pips, on a street stall" loading="lazy">
+        <figcaption>
+          <h3>Chinese dominoes</h3>
+          <div class="where">Tien Gow tiles · Upper Lascar Row, Hong Kong</div>
+          <p>Black tiles with white and red pips, sold in a tin on a street-market stall. Red pips are a nice way to mark the one spot that's a link.</p>
+          <div class="credit">Photo: Tungsainamho · <a href="https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_Upper_Lascar_Row_%E5%A4%A9%E4%B9%9D%E7%89%8C_Chinese_dominoes_Tien_Gow.JPG" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/domino-falling.jpg" width="904" height="1280" alt="Two photos of a line of black dominoes with colored pips: standing in a row, then falling in a blur" loading="lazy">
+        <figcaption>
+          <h3>The fall</h3>
+          <div class="where">A row of dominoes, before and during</div>
+          <p>The most famous thing dominoes do. One click could knock over a row and lead you to the next page.</p>
+          <p class="build"><span>On screen</span>A short chain reaction as a page transition, played once and skipped for readers who turn off motion.</p>
+          <div class="credit">Photo: Louise · <a href="https://commons.wikimedia.org/wiki/File:Domino_effect.jpg" target="_blank" rel="noopener">CC BY 2.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/domino-mongolian.jpg" width="1280" height="757" alt="Dark wooden dominoes laid in a long line on a woven mat in a museum case, with a stack behind" loading="lazy">
+        <figcaption>
+          <h3>Wooden dominoes</h3>
+          <div class="where">Mongolian set · Nationalities Museum, Inner Mongolia University</div>
+          <p>Dark wood with carved pips, laid out as one long line of play. The line itself could be a timeline of articles.</p>
+          <div class="credit">Photo: BabelStone · <a href="https://commons.wikimedia.org/wiki/File:Mongolian_dominos.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/domino-lead.jpg" width="1280" height="956" alt="A worn gray lead domino, front with pips and plain back, next to a centimeter scale" loading="lazy">
+        <figcaption>
+          <h3>A domino from the ground</h3>
+          <div class="where">Cast lead, probably 1700–1900 · Portable Antiquities Scheme find</div>
+          <p>Worn soft by a couple of hundred years. The front and back side by side are exactly the "flip" in her idea.</p>
+          <div class="credit">Photo: National Museums Liverpool, Portable Antiquities Scheme · <a href="https://commons.wikimedia.org/wiki/File:Post_medieval_domino_(FindID_988445).jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-mj">
+    <div class="sec-head">
+      <h2 id="s-mj">Mahjong</h2>
+      <div class="eyebrow">Painted faces, three languages already on them</div>
+      <p>Mahjong tiles carry little paintings (flowers, birds, bamboo) and characters. Some sets print English letters on the corner too, which suits a site in three languages.</p>
+    </div>
+    <div class="table">
+      <figure>
+        <img src="img/mj-oldflowers.jpg" width="1219" height="893" alt="Eight old butterscotch-colored mahjong flower tiles painted with seasons and flowers in red, green and black" loading="lazy">
+        <figcaption>
+          <h3>Old flower tiles</h3>
+          <div class="where">The four seasons and the four gentlemen</div>
+          <p>Spring, summer, autumn and winter on top; plum, orchid, chrysanthemum and bamboo below. Eight tiles, eight sections of the site.</p>
+          <div class="credit">Photo: Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Old_flower_tiles.png" target="_blank" rel="noopener">Public domain</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/mj-hangzhou.jpg" width="1280" height="1920" alt="Older people playing mahjong at a stone table in a park, others standing and watching" loading="lazy">
+        <figcaption>
+          <h3>A game in the park</h3>
+          <div class="where">A lakeside garden, Hangzhou</div>
+          <p>Mahjong is the game older readers already know by hand. That answers part of the doc's question about whether the site feels friendly to them.</p>
+          <div class="credit">Photo: Romain Guy · <a href="https://commons.wikimedia.org/wiki/File:Mahjong_in_Hangzhou.jpg" target="_blank" rel="noopener">CC BY-SA 2.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/mj-brooklyn.jpg" width="1280" height="976" alt="A full antique mahjong set of bone-and-bamboo tiles laid out in rows on a gray background" loading="lazy">
+        <figcaption>
+          <h3>Bone and bamboo</h3>
+          <div class="where">Late 19th century · Brooklyn Museum</div>
+          <p>Bone faces dovetailed onto bamboo backs, painted red, blue and green. You can see each tile's two layers along the bottom row.</p>
+          <div class="credit">Photo: Brooklyn Museum · <a href="https://commons.wikimedia.org/wiki/File:28.779_SL1.jpg" target="_blank" rel="noopener">CC BY 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/mj-pile.jpg" width="1280" height="960" alt="A big heap of mahjong tiles face up on green felt" loading="lazy">
+        <figcaption>
+          <h3>Washing the tiles</h3>
+          <div class="where">A full set, face up on felt</div>
+          <p>Before each hand, players swirl the tiles around the table with their palms. Lots of tiles covering the screen, like the doc describes.</p>
+          <p class="build"><span>On screen</span>Tiles drift and settle when the page loads, then sit still so they're easy to click.</p>
+          <div class="credit">Photo: バーレンムール · <a href="https://commons.wikimedia.org/wiki/File:Mahjong_Tiles_(2).jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/mj-hkset.jpg" width="1280" height="960" alt="A chart of every mahjong tile in Hong Kong hand-carved style: circles, bamboo, characters, winds, dragons, flowers" loading="lazy">
+        <figcaption>
+          <h3>Every tile in one view</h3>
+          <div class="where">Hong Kong hand-carved style</div>
+          <p>Circles, bamboo, characters, winds, dragons and flowers. A good sheet to pick from when deciding which tiles stand for which pages.</p>
+          <div class="credit">Image: Cangjie6 · <a href="https://commons.wikimedia.org/wiki/File:Mahjong_eg_HK_carving_A.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/mj-western.jpg" width="1280" height="1716" alt="Sixteen mahjong tiles with small English labels and numbers in the corners: Red, Green, White, E, S, W, N" loading="lazy">
+        <figcaption>
+          <h3>Tiles with corner labels</h3>
+          <div class="where">Western-style set</div>
+          <p>The Chinese face stays, and a small English index sits in the corner. On the site the corner label could change with the reader's language.</p>
+          <div class="credit">Photo: Cangjie6 · <a href="https://commons.wikimedia.org/wiki/File:Western_mahjong_tiles_eg.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/mj-bluebacks.jpg" width="1280" height="721" alt="Close view of mahjong tiles with sky-blue backs on green felt, two circle tiles in focus" loading="lazy">
+        <figcaption>
+          <h3>Blue backs</h3>
+          <div class="where">Singapore</div>
+          <p>Modern tiles have a colored back, so a flipped tile is a block of color. That gives the homepage a second color besides ivory.</p>
+          <div class="credit">Photo: Lian Jiayuan · <a href="https://commons.wikimedia.org/wiki/File:Mahjong_Tiles_(195606345).jpeg" target="_blank" rel="noopener">CC0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/mj-angle.jpg" width="1280" height="720" alt="Mahjong tiles seen from a low angle in soft focus, characters and circles in red, green and black" loading="lazy">
+        <figcaption>
+          <h3>From a low angle</h3>
+          <div class="where">Shallow focus</div>
+          <p>Seen from the side, tiles have thickness and shadow. Even a small edge under each piece makes the screen read as a table.</p>
+          <div class="credit">Photo: behinddreaming · <a href="https://commons.wikimedia.org/wiki/File:Mahjong_tiles_on_angle.jpg" target="_blank" rel="noopener">CC BY-SA 2.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/mj-autotable.jpg" width="1280" height="850" alt="The inside of an automatic mahjong table, its lid lifted to show rails of green tiles and the shuffling machinery" loading="lazy">
+        <figcaption>
+          <h3>Inside an automatic table</h3>
+          <div class="where">Lid lifted for a look inside</div>
+          <p>The machine shuffles under the table and pushes up four neat walls. A fun way to "deal" a fresh set of articles.</p>
+          <div class="credit">Photo: Yu Morita · <a href="https://commons.wikimedia.org/wiki/File:Open_the_mah-jong_table_(3599421021).jpg" target="_blank" rel="noopener">CC BY-SA 2.0</a></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-cards">
+    <div class="sec-head">
+      <h2 id="s-cards">Cards</h2>
+      <div class="eyebrow">Traditional faces and painted ones</div>
+      <p>Cards have the clearest flip: a patterned back and a face. Her stylized examples turn each suit symbol into a small picture, which is how a card could stand for one article.</p>
+    </div>
+    <div class="table">
+      <figure>
+        <img src="img/card-fan.jpg" width="1280" height="887" alt="Ace of spades, king of diamonds, queen of clubs and jack of hearts fanned out on a wooden table" loading="lazy">
+        <figcaption>
+          <h3>A fanned hand</h3>
+          <div class="where">Standard court cards on wood</div>
+          <p>A hand of four or five cards is a natural menu: each card peeks out from the one before it.</p>
+          <p class="build"><span>On screen</span>A fanned menu where the card you hover over rises out of the hand.</p>
+          <div class="credit">Photo: !KrzysiekBu! · <a href="https://commons.wikimedia.org/wiki/File:Karty_do_gry_._Playing_card.JPG" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/card-hanafuda.jpg" width="1280" height="733" alt="Rows of small hand-painted Japanese flower cards in gold, red, green and ink" loading="lazy">
+        <figcaption>
+          <h3>Hand-painted flower cards</h3>
+          <div class="where">Hanafuda · late Edo period, 1789–1854</div>
+          <p>Every card is a small painting: pine, plum, iris, maple. The closest real deck to "stylized to match the articles."</p>
+          <div class="credit">Photo: Wikimedia Commons, privately owned set · <a href="https://commons.wikimedia.org/wiki/File:Hand-painted_hanafuda_-_late_Edo_period.jpg" target="_blank" rel="noopener">Public domain</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/card-backs.jpg" width="1280" height="1123" alt="Twelve playing card backs in different designs: ornate crests, plaid, a hotel, cartoons" loading="lazy">
+        <figcaption>
+          <h3>Twelve card backs</h3>
+          <div class="where">A collector's set</div>
+          <p>The back is what you see before you flip. One pattern for each section, or one shared back for the whole site.</p>
+          <div class="credit">Photo: Tired time · <a href="https://commons.wikimedia.org/wiki/File:Card_backs.jpg" target="_blank" rel="noopener">Public domain</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/card-stag.jpg" width="1280" height="1047" alt="An old blue Stag playing card box with a deck, a jester card and an ace of spades on a wooden table" loading="lazy">
+        <figcaption>
+          <h3>Stag playing cards</h3>
+          <div class="where">Canadian Playing Card Company</div>
+          <p>The worn box, the joker with a drum, the ornate ace of spades. Old decks have a lot of small printed detail to borrow.</p>
+          <div class="credit">Photo: Monstarules · <a href="https://commons.wikimedia.org/wiki/File:Original_Stag_playing_cards,_printed_by_the_Canadian_Playing_Card_Company.png" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/card-gaigel.jpg" width="1280" height="999" alt="Old German playing cards with acorns, leaves and bells as suits, kings on horseback, and a plaid back" loading="lazy">
+        <figcaption>
+          <h3>Acorns, leaves and bells</h3>
+          <div class="where">German Gaigel pack · late 19th century · British Museum</div>
+          <p>Suits that are little pictures of things. Proof that pips don't have to be hearts and spades.</p>
+          <div class="credit">Image: The Trustees of the British Museum · <a href="https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1896,0501.310_3).jpg" target="_blank" rel="noopener">Public domain</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/card-edge.jpg" width="1280" height="1280" alt="The edge of a deck of cards seen up close, dozens of thin layers curving" loading="lazy">
+        <figcaption>
+          <h3>The edge of a deck</h3>
+          <div class="where">Close-up</div>
+          <p>A stack of thin layers. Older articles could sit further down the deck.</p>
+          <div class="credit">Photo: Raimond Spekking · <a href="https://commons.wikimedia.org/wiki/File:Playing_card_deck,_side_view-92656.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-refs">
+    <div class="sec-head">
+      <h2 id="s-refs">From your design doc</h2>
+      <div class="eyebrow">The references she collected for idea 2</div>
+      <p>The domino wall, her own domino path on wood, traditional and stylized cards, and two mahjong sets. Her go photos are left out.</p>
+    </div>
+    <div class="refs">
+      <img src="img/her-1.jpg" alt="A wall of ivory dominoes packed edge to edge" loading="lazy">
+      <img src="img/her-3.jpg" alt="White dominoes laid in a winding path on a dark wood table" loading="lazy">
+      <img src="img/her-5.jpg" alt="An antique Union Playing Card Company deck with colorful court cards" loading="lazy">
+      <img src="img/her-6.jpg" alt="A ten of diamonds with an ink sketch of ten people around a table" loading="lazy">
+      <img src="img/her-7.jpg" alt="Sixteen hand-drawn cards where each suit symbol is part of a small scene" loading="lazy">
+      <img src="img/her-8.jpg" alt="Colorful modern mahjong tiles painted with animals and butterflies" loading="lazy">
+      <img src="img/her-9.jpg" alt="Eight antique carved mahjong flower and season tiles" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Made for the Legacy Magazine homepage, idea 2. A companion to the Light Through Glass board.</p>
+    <p>Photos are from Wikimedia Commons under the licenses linked under each one, and from the reference images in the design doc, which belong to their owners. For planning only.</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.piece').forEach(function (b) {
+  b.addEventListener('click', function () {
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  });
+});
+</script>
